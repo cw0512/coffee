@@ -1,0 +1,3436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>부서 커피 내기 아케이드</title>
+  <meta name="description" content="부서 커피 몰아주기 관전형 미니게임 아케이드">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="커피내기">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-2: #273449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --cyan: #38bdf8;
+      --pink: #f472b6;
+      --green: #34d399;
+      --red: #fb7185;
+      --radius: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #020617;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Header */
+    .app-header {
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #f59e0b, #fb7185);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: #0b1220;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn.active {
+      background: var(--amber);
+      color: #0f172a;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .view.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Lobby */
+    .lobby-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+    }
+
+    /* Toolbar */
+    .mini-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    .chip-btn.accent {
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--amber-light);
+    }
+
+    .chip-btn.danger {
+      border-color: rgba(251, 113, 133, 0.45);
+      color: var(--red);
+    }
+
+    /* Member Add Row */
+    .add-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      outline: none;
+      user-select: text;
+    }
+
+    .text-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .add-btn {
+      border: none;
+      background: var(--cyan);
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 0 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Member Grid */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .member-tile {
+      position: relative;
+      background: #0f172a;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .member-tile.selected {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25) inset;
+    }
+
+    .member-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(251, 113, 133, 0.22);
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .member-grid.edit-mode .member-del {
+      display: flex;
+    }
+
+    .member-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .member-name {
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .member-wins {
+      font-size: 10px;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .member-tile.selected .member-wins {
+      color: var(--amber-light);
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    .token-seg {
+      display: flex;
+      width: 100%;
+      gap: 3px;
+      margin-top: 2px;
+    }
+
+    .token-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .token-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0f172a;
+    }
+
+    /* Game Mode Grid */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .mode-tile {
+      background: #0f172a;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mode-tile.selected {
+      background: rgba(56, 189, 248, 0.13);
+      border-color: var(--cyan);
+    }
+
+    .mode-emoji {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .mode-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .mode-desc {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Winner Count & Rule */
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .opt-tile {
+      background: #0f172a;
+      border: 1.5px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 4px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .opt-tile.selected {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+      color: var(--amber-light);
+    }
+
+    .opt-tile:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Custom Rank Picker */
+    .rank-picker-box {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+
+    .rank-picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .rank-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      max-height: 136px;
+      overflow-y: auto;
+    }
+
+    .rank-chip {
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: #cbd5e1;
+      border-radius: 7px;
+      padding: 6px 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .rank-chip.selected {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0f172a;
+    }
+
+    /* Toggle Row */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .toggle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .toggle-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .switch-btn {
+      min-width: 54px;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .switch-btn.on {
+      background: var(--green);
+      color: #064e3b;
+    }
+
+    .switch-btn.off {
+      background: #334155;
+      color: #cbd5e1;
+    }
+
+    /* Sticky Start Bar */
+    .sticky-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), #0f172a 26%);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 15;
+    }
+
+    .summary-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .summary-main {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .summary-sub {
+      font-size: 11px;
+      color: var(--amber-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .start-btn {
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .start-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Game View */
+    #gameView {
+      overflow: hidden;
+      background: #090f1d;
+    }
+
+    .game-hud {
+      padding: 8px 10px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hud-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .hud-btn {
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hud-btn.speed-active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #0f172a;
+    }
+
+    .hud-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .hud-ticker {
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .hud-next {
+      color: var(--amber-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      position: relative;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .rank-board {
+      flex-shrink: 0;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      padding: 7px 10px calc(7px + var(--safe-bottom));
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 52px;
+      align-items: center;
+    }
+
+    .rank-slot {
+      flex-shrink: 0;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      min-width: 66px;
+      text-align: center;
+    }
+
+    .rank-slot.target {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .rank-slot-num {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .rank-slot.target .rank-slot-num {
+      color: var(--amber-light);
+    }
+
+    .rank-slot-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    /* Stats View */
+    .stats-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px calc(24px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .month-select {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .podium {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 8px;
+      align-items: end;
+      padding-top: 6px;
+    }
+
+    .podium-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .podium-card.first {
+      border-color: var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.2), #0f172a);
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .podium-medal {
+      font-size: 20px;
+    }
+
+    .podium-name {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .podium-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber-light);
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .stat-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .stat-bar-bg {
+      height: 7px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--pink));
+      border-radius: 999px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 7px;
+    }
+
+    .log-meta {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .log-winners {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--amber-light);
+      margin-top: 2px;
+    }
+
+    /* Result Modal */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-height: 90dvh;
+      background: var(--bg-card);
+      border: 1.5px solid var(--amber);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-head {
+      padding: 14px 16px 10px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(244, 114, 182, 0.12));
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--amber-light);
+    }
+
+    .modal-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .modal-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .winner-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .winner-box {
+      background: #0f172a;
+      border: 1.5px solid var(--amber);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .winner-rank-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .winner-name-big {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--amber-light);
+      margin-top: 3px;
+    }
+
+    .winner-note {
+      font-size: 10px;
+      color: var(--pink);
+      margin-top: 2px;
+    }
+
+    .full-rank-list {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 10px;
+    }
+
+    .full-rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      background: rgba(30, 41, 59, 0.55);
+    }
+
+    .full-rank-row.is-winner {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: var(--amber-light);
+      font-weight: 800;
+    }
+
+    .full-rank-row.is-dup {
+      opacity: 0.72;
+      color: var(--pink);
+    }
+
+    .modal-actions {
+      padding: 10px 14px calc(12px + var(--safe-bottom));
+      border-top: 1px solid var(--border);
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .btn-save-img {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 11px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--amber);
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .undo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 20px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">🧋</div>
+        <div>
+          <div class="brand-title">커피 내기 아케이드</div>
+          <div class="brand-sub">관전형 부서 커피 몰아주기</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="mainNav">
+        <button class="nav-btn active" data-tab="lobby">🎮 게임</button>
+        <button class="nav-btn" data-tab="stats">🏆 기부왕</button>
+      </nav>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <section class="view active" id="lobbyView">
+      <div class="lobby-scroll">
+        <!-- 1. Members -->
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">👥 참가 부서원 &amp; 말 개수 <span class="pill-badge" id="memberCountBadge">0명 · 0말</span></div>
+            <button class="chip-btn danger" id="editMembersBtn">편집</button>
+          </div>
+
+          <div class="add-row">
+            <input type="text" class="text-input" id="newMemberInput" maxlength="8" placeholder="부서원 이름 입력 (예: 김대리)">
+            <button class="add-btn" id="addMemberBtn">추가</button>
+          </div>
+
+          <div class="mini-toolbar">
+            <button class="chip-btn" id="selectAllBtn">전체 선택</button>
+            <button class="chip-btn" id="clearAllBtn">전체 해제</button>
+            <button class="chip-btn accent" data-bulk-tokens="1">전원 1말</button>
+            <button class="chip-btn accent" data-bulk-tokens="2">전원 2말</button>
+            <button class="chip-btn accent" data-bulk-tokens="3">전원 3말</button>
+          </div>
+
+          <div class="member-grid" id="memberGrid"></div>
+        </div>
+
+        <!-- 2. Game Mode -->
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">🕹️ 관전형 게임 모드</div>
+            <span class="pill-badge">평균 15~22초</span>
+          </div>
+          <div class="mode-grid" id="modeGrid">
+            <button class="mode-tile selected" data-mode="pinball">
+              <div class="mode-emoji">🔮</div>
+              <div class="mode-name">핀볼 마블 룰렛</div>
+              <div class="mode-desc">범퍼·스피너 충돌 대역전 낙하전</div>
+            </button>
+            <button class="mode-tile" data-mode="race">
+              <div class="mode-emoji">🏃</div>
+              <div class="mode-name">돌발 변수 레이스</div>
+              <div class="mode-desc">부스터·바나나·낮잠·로켓 역전 경주</div>
+            </button>
+            <button class="mode-tile" data-mode="survival">
+              <div class="mode-emoji">💥</div>
+              <div class="mode-name">배틀로얄 서바이벌</div>
+              <div class="mode-desc">자기장 축소 &amp; 커피 폭탄 회피 생존전</div>
+            </button>
+            <button class="mode-tile" data-mode="claw">
+              <div class="mode-emoji">🕹️</div>
+              <div class="mode-name">인형 뽑기 크레인</div>
+              <div class="mode-desc">집었다 놓쳤다 심장 쫄깃 캡슐 뽑기</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Winner Count & Rules -->
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">🎯 당첨 인원 &amp; 순번 방식</div>
+          </div>
+
+          <div class="count-grid" id="winnerCountGrid">
+            <button class="opt-tile selected" data-wcount="1">1명</button>
+            <button class="opt-tile" data-wcount="2">2명</button>
+            <button class="opt-tile" data-wcount="3">3명</button>
+            <button class="opt-tile" data-wcount="4">4명</button>
+          </div>
+
+          <div class="rule-grid" id="ruleGrid">
+            <button class="opt-tile selected" data-rule="first">앞 순번</button>
+            <button class="opt-tile" data-rule="last">뒷 순번</button>
+            <button class="opt-tile" data-rule="custom">지정 순번</button>
+          </div>
+
+          <div class="rank-picker-box" id="rankPickerBox" style="display:none;">
+            <div class="rank-picker-head">
+              <span id="rankPickerHint">당첨 순번을 선택하세요</span>
+              <button class="chip-btn accent" id="randomRanksBtn">🎲 랜덤 순번</button>
+            </div>
+            <div class="rank-grid" id="rankGrid"></div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-title">같은 사람 중복 당첨 방지</div>
+              <div class="toggle-sub" id="noDupSub">ON: 중복 시 인접 순번 미당첨자에게 승계</div>
+            </div>
+            <button class="switch-btn on" id="noDupBtn">ON</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky-bar">
+        <div class="summary-col">
+          <div class="summary-main" id="stickyMain">참가자를 선택하세요</div>
+          <div class="summary-sub" id="stickySub">최소 2명 이상 필요</div>
+        </div>
+        <button class="start-btn" id="startGameBtn">☕ 게임 시작</button>
+      </div>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section class="view" id="gameView">
+      <div class="game-hud">
+        <div class="hud-top">
+          <div class="hud-title" id="hudModeTitle">🔮 핀볼 마블 룰렛</div>
+          <div class="hud-controls">
+            <button class="hud-btn speed-active" id="speedBtn">1x</button>
+            <button class="hud-btn" id="skipBtn">즉시결과</button>
+            <button class="hud-btn" id="exitGameBtn">종료</button>
+          </div>
+        </div>
+        <div class="hud-banner">
+          <div class="hud-ticker" id="hudTicker">경기 준비 중...</div>
+          <div class="hud-next" id="hudNext">남은 말: 0</div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="gameCanvas"></canvas>
+      </div>
+
+      <div class="rank-board" id="rankBoard"></div>
+    </section>
+
+    <!-- STATS VIEW -->
+    <section class="view" id="statsView">
+      <div class="stats-scroll">
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">🏆 월간 커피 기부왕</div>
+            <select class="month-select" id="monthSelect"></select>
+          </div>
+          <div class="podium" id="podiumBox"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">📊 전체 당첨 순위표</div>
+            <span class="pill-badge" id="monthGamesBadge">0판</span>
+          </div>
+          <div id="leaderboardBox"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">🧾 최근 내기 기록</div>
+            <div style="display:flex;gap:5px;">
+              <button class="chip-btn danger" id="clearMonthBtn">이달 초기화</button>
+              <button class="chip-btn danger" id="clearAllStatsBtn">전체 초기화</button>
+            </div>
+          </div>
+          <div id="historyBox"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">💾 데이터 백업 / 복원</div>
+          </div>
+          <div class="mini-toolbar" style="margin-bottom:0;">
+            <button class="chip-btn accent" id="exportBackupBtn">JSON 백업 저장</button>
+            <button class="chip-btn" id="importBackupBtn">JSON 불러오기</button>
+            <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT MODAL -->
+    <div class="modal-backdrop" id="resultModal">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div class="modal-title">☕ 오늘의 커피 당첨자!</div>
+          <div class="modal-sub" id="resultMeta">-</div>
+        </div>
+        <div class="modal-body">
+          <div class="winner-cards" id="winnerCards"></div>
+          <div class="undo-bar">
+            <span id="saveStatusText">✅ 월간 기부왕 전적에 자동 저장됨</span>
+            <button class="chip-btn danger" id="undoSaveBtn">↩️ 이번 기록 취소</button>
+          </div>
+          <div>
+            <div class="section-title" style="margin-bottom:7px;">📋 전체 최종 순위표</div>
+            <div class="full-rank-list" id="fullRankList"></div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-save-img" id="saveResultImgBtn">📸 결과 화면 이미지로 저장 (PNG)</button>
+          <div class="action-row">
+            <button class="btn-secondary" id="backLobbyBtn">🏠 로비로</button>
+            <button class="btn-primary" id="replayBtn">🔄 같은 설정 재경기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ================= CONSTANTS & STATE ================= */
+      const STORAGE_MEMBERS = 'coffee_bet_members_v2';
+      const STORAGE_HISTORY = 'coffee_bet_history_v2';
+      const TOKEN_MARKS = ['', '①', '②', '③'];
+      const COLORS = [
+        '#fbbf24', '#38bdf8', '#f472b6', '#34d399', '#a78bfa',
+        '#fb923c', '#2dd4bf', '#f87171', '#facc15', '#60a5fa',
+        '#e879f9', '#4ade80'
+      ];
+      const MODE_INFO = {
+        pinball: { name: '핀볼 마블 룰렛', icon: '🔮' },
+        race: { name: '돌발 변수 레이스', icon: '🏃' },
+        survival: { name: '배틀로얄 서바이벌', icon: '💥' },
+        claw: { name: '인형 뽑기 크레인', icon: '🕹️' }
+      };
+
+      const DEFAULT_MEMBERS = [
+        { id: 'm1', name: '김부장', color: COLORS[0], selected: true, tokens: 1 },
+        { id: 'm2', name: '이차장', color: COLORS[1], selected: true, tokens: 1 },
+        { id: 'm3', name: '박과장', color: COLORS[2], selected: true, tokens: 1 },
+        { id: 'm4', name: '최과장', color: COLORS[3], selected: true, tokens: 1 },
+        { id: 'm5', name: '정대리', color: COLORS[4], selected: true, tokens: 1 },
+        { id: 'm6', name: '한대리', color: COLORS[5], selected: true, tokens: 1 },
+        { id: 'm7', name: '오주임', color: COLORS[6], selected: false, tokens: 1 },
+        { id: 'm8', name: '강사원', color: COLORS[7], selected: false, tokens: 1 }
+      ];
+
+      let members = loadJSON(STORAGE_MEMBERS, DEFAULT_MEMBERS);
+      let history = loadJSON(STORAGE_HISTORY, []);
+      let editMode = false;
+
+      const config = {
+        mode: 'pinball',
+        winnerCount: 1,
+        rule: 'first', // first | last | custom
+        customRanks: [1],
+        noDuplicate: true
+      };
+
+      let currentResult = null;
+      let currentSavedRecordId = null;
+
+      /* ================= HELPERS ================= */
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return JSON.parse(JSON.stringify(fallback));
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(fallback));
+        } catch {
+          return JSON.parse(JSON.stringify(fallback));
+        }
+      }
+
+      function saveMembers() {
+        localStorage.setItem(STORAGE_MEMBERS, JSON.stringify(members));
+      }
+
+      function saveHistory() {
+        localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history));
+      }
+
+      function getMonthKey(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        return `${y}-${m}`;
+      }
+
+      function formatDateTime(ts) {
+        const d = new Date(ts);
+        const y = d.getFullYear();
+        const mo = String(d.getMonth() + 1).padStart(2, '0');
+        const da = String(d.getDate()).padStart(2, '0');
+        const h = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        return `${y}.${mo}.${da} ${h}:${mi}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+      }
+
+      function getSelectedMembers() {
+        return members.filter(m => m.selected);
+      }
+
+      function getTotalTokens() {
+        return getSelectedMembers().reduce((s, m) => s + (m.tokens || 1), 0);
+      }
+
+      function getMonthWinCounts(monthKey = getMonthKey()) {
+        const map = {};
+        history.filter(h => h.month === monthKey).forEach(rec => {
+          (rec.winners || []).forEach(w => {
+            map[w.name] = (map[w.name] || 0) + (w.winTimes || 1);
+          });
+        });
+        return map;
+      }
+
+      function getTargetRanks(totalTokens) {
+        const wc = Math.min(config.winnerCount, Math.max(1, totalTokens));
+        if (config.rule === 'first') {
+          return Array.from({ length: wc }, (_, i) => i + 1);
+        }
+        if (config.rule === 'last') {
+          return Array.from({ length: wc }, (_, i) => totalTokens - i).sort((a, b) => a - b);
+        }
+        let valid = config.customRanks.filter(r => r >= 1 && r <= totalTokens);
+        valid = [...new Set(valid)].sort((a, b) => a - b);
+        while (valid.length > wc) valid.pop();
+        for (let r = 1; r <= totalTokens && valid.length < wc; r++) {
+          if (!valid.includes(r)) valid.push(r);
+        }
+        config.customRanks = valid.sort((a, b) => a - b);
+        return [...config.customRanks];
+      }
+
+      function buildTokens() {
+        const selected = getSelectedMembers();
+        const tokens = [];
+        selected.forEach(m => {
+          const cnt = Math.min(3, Math.max(1, m.tokens || 1));
+          for (let i = 1; i <= cnt; i++) {
+            tokens.push({
+              tid: `${m.id}_${i}`,
+              memberId: m.id,
+              name: m.name,
+              label: cnt > 1 ? `${m.name}${TOKEN_MARKS[i]}` : m.name,
+              color: m.color,
+              tokenIndex: i,
+              tokenTotal: cnt
+            });
+          }
+        });
+        // Shuffle starting positions fairly
+        for (let i = tokens.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [tokens[i], tokens[j]] = [tokens[j], tokens[i]];
+        }
+        return tokens;
+      }
+
+      /* ================= LOBBY UI ================= */
+      function renderLobby() {
+        const selected = getSelectedMembers();
+        const totalTokens = getTotalTokens();
+        const maxWinners = Math.min(4, Math.max(1, config.noDuplicate ? selected.length : totalTokens));
+        if (config.winnerCount > maxWinners) config.winnerCount = maxWinners;
+        const targets = totalTokens > 0 ? getTargetRanks(totalTokens) : [];
+
+        document.getElementById('memberCountBadge').textContent = `${selected.length}명 · ${totalTokens}말`;
+
+        // Render Member Tiles
+        const grid = document.getElementById('memberGrid');
+        grid.classList.toggle('edit-mode', editMode);
+        const winMap = getMonthWinCounts();
+        grid.innerHTML = '';
+
+        members.forEach(m => {
+          const tile = document.createElement('div');
+          tile.className = `member-tile${m.selected ? ' selected' : ''}`;
+          const wins = winMap[m.name] || 0;
+          const initial = m.name.slice(0, 1);
+
+          tile.innerHTML = `
+            <button class="member-del" title="삭제">✕</button>
+            <div class="member-avatar" style="background:${m.color}">${escapeHTML(initial)}</div>
+            <div class="member-name">${escapeHTML(m.name)}</div>
+            <div class="member-wins">이달 ${wins}회</div>
+            ${m.selected ? `
+              <div class="token-seg">
+                <button class="token-btn ${m.tokens === 1 ? 'active' : ''}" data-tk="1">1말</button>
+                <button class="token-btn ${m.tokens === 2 ? 'active' : ''}" data-tk="2">2말</button>
+                <button class="token-btn ${m.tokens === 3 ? 'active' : ''}" data-tk="3">3말</button>
+              </div>
+            ` : ''}
+          `;
+
+          tile.addEventListener('click', (e) => {
+            if (e.target.closest('.member-del')) {
+              e.stopPropagation();
+              members = members.filter(x => x.id !== m.id);
+              saveMembers();
+              renderLobby();
+              return;
+            }
+            const tkBtn = e.target.closest('.token-btn');
+            if (tkBtn) {
+              e.stopPropagation();
+              m.tokens = Number(tkBtn.dataset.tk);
+              saveMembers();
+              renderLobby();
+              return;
+            }
+            if (editMode) return;
+            m.selected = !m.selected;
+            saveMembers();
+            renderLobby();
+          });
+
+          grid.appendChild(tile);
+        });
+
+        // Winner Count Tiles
+        document.querySelectorAll('#winnerCountGrid .opt-tile').forEach(btn => {
+          const val = Number(btn.dataset.wcount);
+          const limit = config.noDuplicate ? selected.length : totalTokens;
+          btn.disabled = limit < val;
+          btn.classList.toggle('selected', config.winnerCount === val);
+        });
+
+        // Rule Tiles
+        document.querySelectorAll('#ruleGrid .opt-tile').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.rule === config.rule);
+        });
+
+        // Custom Rank Picker
+        const rankBox = document.getElementById('rankPickerBox');
+        if (config.rule === 'custom' && totalTokens >= 2) {
+          rankBox.style.display = 'block';
+          document.getElementById('rankPickerHint').textContent =
+            `총 ${totalTokens}말 중 ${config.winnerCount}개 순번 선택 (${targets.map(r => r + '위').join(', ')})`;
+          const rGrid = document.getElementById('rankGrid');
+          rGrid.innerHTML = '';
+          for (let r = 1; r <= totalTokens; r++) {
+            const btn = document.createElement('button');
+            btn.className = `rank-chip${targets.includes(r) ? ' selected' : ''}`;
+            btn.textContent = `${r}위`;
+            btn.addEventListener('click', () => {
+              const cur = [...config.customRanks];
+              if (cur.includes(r)) {
+                if (cur.length > 1) {
+                  config.customRanks = cur.filter(x => x !== r);
+                }
+              } else {
+                if (cur.length >= config.winnerCount) cur.shift();
+                cur.push(r);
+                config.customRanks = cur.sort((a, b) => a - b);
+              }
+              renderLobby();
+            });
+            rGrid.appendChild(btn);
+          }
+        } else {
+          rankBox.style.display = 'none';
+        }
+
+        // Duplicate toggle
+        const noDupBtn = document.getElementById('noDupBtn');
+        noDupBtn.textContent = config.noDuplicate ? 'ON' : 'OFF';
+        noDupBtn.className = `switch-btn ${config.noDuplicate ? 'on' : 'off'}`;
+        document.getElementById('noDupSub').textContent = config.noDuplicate
+          ? 'ON: 중복 시 인접 순번 미당첨자에게 승계'
+          : 'OFF: 지정 순번 그대로 당첨 (중복 당첨 허용)';
+
+        // Sticky Summary
+        const canStart = selected.length >= 2 && totalTokens >= 2;
+        document.getElementById('startGameBtn').disabled = !canStart;
+        if (!canStart) {
+          document.getElementById('stickyMain').textContent = '부서원 2명 이상 선택하세요';
+          document.getElementById('stickySub').textContent = `${MODE_INFO[config.mode].icon} ${MODE_INFO[config.mode].name}`;
+        } else {
+          const ruleLabel = config.rule === 'first'
+            ? `앞 ${config.winnerCount}명 (${targets.map(r => r + '위').join('·')})`
+            : config.rule === 'last'
+            ? `꼴찌 ${config.winnerCount}명 (${targets.map(r => r + '위').join('·')})`
+            : `지정 순번 (${targets.map(r => r + '위').join('·')})`;
+          document.getElementById('stickyMain').textContent =
+            `${selected.length}명 · 총 ${totalTokens}말 · ${config.winnerCount}명 당첨`;
+          document.getElementById('stickySub').textContent =
+            `${MODE_INFO[config.mode].icon} ${ruleLabel}`;
+        }
+      }
+
+      function escapeHTML(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+      }
+
+      /* ================= RANKING & SUCCESSION LOGIC ================= */
+      function computeFinalResult(orderedTokens, mode, targetRanks) {
+        // orderedTokens[0] = 1st place, orderedTokens[N-1] = Nth place
+        const N = orderedTokens.length;
+        const rows = orderedTokens.map((t, idx) => ({
+          rank: idx + 1,
+          token: t,
+          isTargetRank: targetRanks.includes(idx + 1),
+          isWinner: false,
+          isDupSkipped: false,
+          inheritedFrom: null
+        }));
+
+        if (!config.noDuplicate) {
+          rows.forEach(r => {
+            if (r.isTargetRank) r.isWinner = true;
+          });
+        } else {
+          const wonMemberIds = new Set();
+          targetRanks.forEach(tr => {
+            const idx = tr - 1;
+            if (idx < 0 || idx >= N) return;
+            const row = rows[idx];
+            if (!wonMemberIds.has(row.token.memberId)) {
+              row.isWinner = true;
+              wonMemberIds.add(row.token.memberId);
+            } else {
+              row.isDupSkipped = true;
+              // Find nearest non-winning person in adjacent ranks
+              let chosen = null;
+              for (let d = 1; d < N; d++) {
+                const candidates = config.rule === 'last' ? [idx - d, idx + d] : [idx + d, idx - d];
+                for (const ci of candidates) {
+                  if (ci >= 0 && ci < N && !rows[ci].isWinner && !wonMemberIds.has(rows[ci].token.memberId)) {
+                    chosen = rows[ci];
+                    break;
+                  }
+                }
+                if (chosen) break;
+              }
+              if (chosen) {
+                chosen.isWinner = true;
+                chosen.inheritedFrom = tr;
+                wonMemberIds.add(chosen.token.memberId);
+              }
+            }
+          });
+        }
+
+        // Aggregate winner cards
+        const winnerMap = new Map();
+        rows.filter(r => r.isWinner).forEach(r => {
+          const key = r.token.memberId;
+          if (!winnerMap.has(key)) {
+            winnerMap.set(key, {
+              memberId: key,
+              name: r.token.name,
+              color: r.token.color,
+              ranks: [r.rank],
+              labels: [r.token.label],
+              inheritedFrom: r.inheritedFrom ? [r.inheritedFrom] : [],
+              winTimes: 1
+            });
+          } else {
+            const item = winnerMap.get(key);
+            item.ranks.push(r.rank);
+            item.labels.push(r.token.label);
+            if (r.inheritedFrom) item.inheritedFrom.push(r.inheritedFrom);
+            item.winTimes += 1;
+          }
+        });
+
+        return {
+          timestamp: Date.now(),
+          mode,
+          rule: config.rule,
+          noDuplicate: config.noDuplicate,
+          targetRanks: [...targetRanks],
+          totalMembers: new Set(orderedTokens.map(t => t.memberId)).size,
+          totalTokens: N,
+          rows,
+          winners: Array.from(winnerMap.values())
+        };
+      }
+
+      /* ================= GAME ENGINE ================= */
+      const engine = {
+        raf: null,
+        running: false,
+        speed: 1,
+        mode: 'pinball',
+        tokens: [],
+        targetRanks: [],
+        decided: [], // array of { rank, token }
+        canvas: null,
+        ctx: null,
+        w: 360,
+        h: 500,
+        dpr: 1,
+        state: null,
+        lastTs: 0,
+        tickerText: ''
+      };
+
+      function startGame() {
+        const tokens = buildTokens();
+        if (tokens.length < 2) return;
+        const targetRanks = getTargetRanks(tokens.length);
+
+        engine.mode = config.mode;
+        engine.tokens = tokens;
+        engine.targetRanks = targetRanks;
+        engine.decided = new Array(tokens.length).fill(null);
+        engine.speed = 1;
+        engine.running = true;
+        engine.lastTs = 0;
+
+        document.getElementById('hudModeTitle').textContent =
+          `${MODE_INFO[engine.mode].icon} ${MODE_INFO[engine.mode].name}`;
+        updateSpeedBtn();
+        switchView('game');
+        resizeCanvas();
+        initModeState();
+        renderRankBoard();
+        updateHUD('경기 시작! 행운을 빕니다 ☕');
+
+        cancelAnimationFrame(engine.raf);
+        engine.raf = requestAnimationFrame(gameLoop);
+      }
+
+      function stopGame() {
+        engine.running = false;
+        cancelAnimationFrame(engine.raf);
+      }
+
+      function resizeCanvas() {
+        const wrap = document.getElementById('canvasWrap');
+        const canvas = document.getElementById('gameCanvas');
+        const rect = wrap.getBoundingClientRect();
+        engine.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        engine.w = Math.max(300, Math.floor(rect.width));
+        engine.h = Math.max(320, Math.floor(rect.height));
+        canvas.width = Math.floor(engine.w * engine.dpr);
+        canvas.height = Math.floor(engine.h * engine.dpr);
+        engine.canvas = canvas;
+        engine.ctx = canvas.getContext('2d');
+      }
+
+      function updateSpeedBtn() {
+        const btn = document.getElementById('speedBtn');
+        btn.textContent = `${engine.speed}x`;
+      }
+
+      function setRank(rankNum, token) {
+        if (rankNum < 1 || rankNum > engine.tokens.length) return;
+        if (engine.decided[rankNum - 1]) return;
+        engine.decided[rankNum - 1] = token;
+        renderRankBoard(rankNum);
+      }
+
+      function updateHUD(ticker) {
+        if (ticker) engine.tickerText = ticker;
+        document.getElementById('hudTicker').textContent = engine.tickerText;
+
+        const total = engine.tokens.length;
+        const decidedCount = engine.decided.filter(Boolean).length;
+        const remain = total - decidedCount;
+
+        let nextRank = null;
+        if (engine.mode === 'survival') {
+          nextRank = remain; // Next eliminated gets rank `remain`
+        } else {
+          nextRank = decidedCount + 1;
+        }
+        const isHot = engine.targetRanks.includes(nextRank);
+        const nextEl = document.getElementById('hudNext');
+        if (remain > 0) {
+          nextEl.textContent = isHot
+            ? `★ 다음 확정 = ${nextRank}위 (당첨!)`
+            : `다음 ${nextRank}위 · 잔여 ${remain}`;
+          nextEl.style.color = isHot ? '#fbbf24' : '#38bdf8';
+        } else {
+          nextEl.textContent = '결과 집계 완료!';
+          nextEl.style.color = '#34d399';
+        }
+      }
+
+      function renderRankBoard(highlightRank = null) {
+        const board = document.getElementById('rankBoard');
+        board.innerHTML = '';
+        const total = engine.tokens.length;
+        for (let r = 1; r <= total; r++) {
+          const isTarget = engine.targetRanks.includes(r);
+          const tok = engine.decided[r - 1];
+          const div = document.createElement('div');
+          div.className = `rank-slot${isTarget ? ' target' : ''}`;
+          div.innerHTML = `
+            <div class="rank-slot-num">${isTarget ? '★ ' : ''}${r}위</div>
+            <div class="rank-slot-name" style="color:${tok ? tok.color : '#64748b'}">${tok ? escapeHTML(tok.label) : '-'}</div>
+          `;
+          board.appendChild(div);
+          if (highlightRank === r) {
+            div.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        }
+      }
+
+      function finishGame(orderedTokens) {
+        if (!engine.running) return;
+        stopGame();
+        orderedTokens.forEach((tok, idx) => {
+          engine.decided[idx] = tok;
+        });
+        renderRankBoard();
+        updateHUD('🏁 경기 종료!');
+
+        currentResult = computeFinalResult(orderedTokens, engine.mode, engine.targetRanks);
+        saveCurrentResultToHistory();
+        openResultModal();
+      }
+
+      function skipToInstantResult() {
+        if (!engine.running) return;
+        // Preserve already decided ranks and fairly shuffle remaining tokens
+        const total = engine.tokens.length;
+        const usedIds = new Set(engine.decided.filter(Boolean).map(t => t.tid));
+        const remaining = engine.tokens.filter(t => !usedIds.has(t.tid));
+        for (let i = remaining.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+        }
+        const ordered = [];
+        let ri = 0;
+        for (let i = 0; i < total; i++) {
+          if (engine.decided[i]) ordered.push(engine.decided[i]);
+          else ordered.push(remaining[ri++]);
+        }
+        finishGame(ordered);
+      }
+
+      /* ================= MODE 1: PINBALL ================= */
+      function initPinball() {
+        const N = engine.tokens.length;
+        const W = engine.w;
+        const worldH = Math.max(1750, Math.min(2200, 1700 + N * 12));
+        const r = N > 22 ? 9.5 : N > 14 ? 11 : 13;
+
+        const pegs = [];
+        const rows = 15;
+        const startY = 170;
+        const endY = worldH - 220;
+        const rowGap = (endY - startY) / rows;
+
+        for (let row = 0; row < rows; row++) {
+          const y = startY + row * rowGap;
+          const cols = row % 2 === 0 ? 7 : 6;
+          const margin = 34;
+          const usableW = W - margin * 2;
+          const gap = usableW / Math.max(1, cols - 1);
+          for (let c = 0; c < cols; c++) {
+            const x = margin + c * gap + (row % 2 === 1 ? gap * 0.0 : 0);
+            const isBumper = (row % 4 === 2 && (c === 1 || c === cols - 2));
+            pegs.push({
+              x,
+              y,
+              r: isBumper ? 15 : 6,
+              bumper: isBumper,
+              pulse: 0
+            });
+          }
+        }
+
+        const spinners = [
+          { x: W * 0.3, y: startY + rowGap * 4.5, len: 46, angle: 0, speed: 2.8 },
+          { x: W * 0.7, y: startY + rowGap * 8.5, len: 46, angle: 1.2, speed: -3.1 },
+          { x: W * 0.5, y: startY + rowGap * 12.2, len: 54, angle: 0.5, speed: 3.4 }
+        ];
+
+        const balls = engine.tokens.map((tok, i) => {
+          const cols = Math.min(8, N);
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const spacing = (W - 70) / Math.max(1, cols - 1);
+          return {
+            token: tok,
+            x: 35 + (cols === 1 ? (W - 70) / 2 : col * spacing) + (Math.random() - 0.5) * 6,
+            y: 42 + row * (r * 2.2) + Math.random() * 6,
+            vx: (Math.random() - 0.5) * 90,
+            vy: 20 + Math.random() * 40,
+            r,
+            finished: false,
+            rank: 0,
+            stuckTime: 0
+          };
+        });
+
+        engine.state = {
+          worldH,
+          finishY: worldH - 75,
+          pegs,
+          spinners,
+          balls,
+          finishedList: [],
+          camY: 0,
+          elapsed: 0
+        };
+      }
+
+      function stepPinball(dt) {
+        const s = engine.state;
+        const W = engine.w;
+        s.elapsed += dt;
+        const gravity = 330 + Math.min(260, s.elapsed * 14); // Gentle acceleration so tail finishes cleanly
+
+        s.spinners.forEach(sp => {
+          sp.angle += sp.speed * dt;
+        });
+        s.pegs.forEach(p => {
+          if (p.pulse > 0) p.pulse = Math.max(0, p.pulse - dt * 4);
+        });
+
+        const active = s.balls.filter(b => !b.finished);
+        const subSteps = 2;
+        const sdt = dt / subSteps;
+
+        for (let step = 0; step < subSteps; step++) {
+          for (const b of active) {
+            b.vy += gravity * sdt;
+            b.x += b.vx * sdt;
+            b.y += b.vy * sdt;
+
+            // Funnel near bottom
+            const funnelStart = s.finishY - 140;
+            let leftWall = b.r + 6;
+            let rightWall = W - b.r - 6;
+            if (b.y > funnelStart) {
+              const t = Math.min(1, (b.y - funnelStart) / 140);
+              const squeeze = t * (W * 0.24);
+              leftWall += squeeze;
+              rightWall -= squeeze;
+            }
+            if (b.x < leftWall) {
+              b.x = leftWall;
+              b.vx = Math.abs(b.vx) * 0.78 + 20;
+            } else if (b.x > rightWall) {
+              b.x = rightWall;
+              b.vx = -Math.abs(b.vx) * 0.78 - 20;
+            }
+
+            // Peg collisions
+            for (const p of s.pegs) {
+              const dx = b.x - p.x;
+              const dy = b.y - p.y;
+              const minD = b.r + p.r;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < minD * minD && d2 > 0.0001) {
+                const d = Math.sqrt(d2);
+                const nx = dx / d;
+                const ny = dy / d;
+                b.x = p.x + nx * minD;
+                b.y = p.y + ny * minD;
+                const dot = b.vx * nx + b.vy * ny;
+                const bounce = p.bumper ? 1.25 : 0.72;
+                b.vx = (b.vx - 2 * dot * nx) * bounce + (Math.random() - 0.5) * 35;
+                b.vy = (b.vy - 2 * dot * ny) * bounce;
+                if (p.bumper) {
+                  p.pulse = 1;
+                  const spd = Math.hypot(b.vx, b.vy);
+                  if (spd < 240) {
+                    b.vx = nx * 240;
+                    b.vy = ny * 240;
+                  }
+                }
+              }
+            }
+
+            // Spinner bar collisions
+            for (const sp of s.spinners) {
+              const cos = Math.cos(sp.angle);
+              const sin = Math.sin(sp.angle);
+              const dx = b.x - sp.x;
+              const dy = b.y - sp.y;
+              const proj = Math.max(-sp.len, Math.min(sp.len, dx * cos + dy * sin));
+              const cx = sp.x + cos * proj;
+              const cy = sp.y + sin * proj;
+              const ex = b.x - cx;
+              const ey = b.y - cy;
+              const minD = b.r + 5;
+              const d2 = ex * ex + ey * ey;
+              if (d2 < minD * minD && d2 > 0.0001) {
+                const d = Math.sqrt(d2);
+                const nx = ex / d;
+                const ny = ey / d;
+                b.x = cx + nx * minD;
+                b.y = cy + ny * minD;
+                b.vx += nx * 160 + (-sin * sp.speed * proj) * 0.3;
+                b.vy += ny * 160 + (cos * sp.speed * proj) * 0.3;
+              }
+            }
+
+            // Anti-stuck nudge
+            const spd = Math.hypot(b.vx, b.vy);
+            if (spd < 35) {
+              b.stuckTime += sdt;
+              if (b.stuckTime > 0.35) {
+                b.vx += (Math.random() - 0.5) * 170;
+                b.vy += 120;
+                b.stuckTime = 0;
+              }
+            } else {
+              b.stuckTime = 0;
+            }
+
+            // Cap max velocity
+            const maxV = 620;
+            if (spd > maxV) {
+              b.vx = (b.vx / spd) * maxV;
+              b.vy = (b.vy / spd) * maxV;
+            }
+          }
+
+          // Ball-to-ball collisions
+          for (let i = 0; i < active.length; i++) {
+            for (let j = i + 1; j < active.length; j++) {
+              const a = active[i];
+              const b = active[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const minD = a.r + b.r;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < minD * minD && d2 > 0.0001) {
+                const d = Math.sqrt(d2);
+                const nx = dx / d;
+                const ny = dy / d;
+                const overlap = (minD - d) * 0.5;
+                a.x -= nx * overlap;
+                a.y -= ny * overlap;
+                b.x += nx * overlap;
+                b.y += ny * overlap;
+                const rvx = b.vx - a.vx;
+                const rvy = b.vy - a.vy;
+                const velAlongNormal = rvx * nx + rvy * ny;
+                if (velAlongNormal < 0) {
+                  const imp = -0.82 * velAlongNormal;
+                  a.vx -= imp * nx * 0.5;
+                  a.vy -= imp * ny * 0.5;
+                  b.vx += imp * nx * 0.5;
+                  b.vy += imp * ny * 0.5;
+                }
+              }
+            }
+          }
+        }
+
+        // Check finish
+        for (const b of active) {
+          if (b.y >= s.finishY) {
+            b.finished = true;
+            s.finishedList.push(b.token);
+            const rank = s.finishedList.length;
+            b.rank = rank;
+            setRank(rank, b.token);
+            const isWinRank = engine.targetRanks.includes(rank);
+            updateHUD(isWinRank
+              ? `🔥 ${rank}위 ${b.token.label} 골인! (당첨 순번!)`
+              : `${rank}위 ${b.token.label} 도착!`);
+          }
+        }
+
+        // Camera follows active pack leader (or last remaining)
+        const rem = s.balls.filter(b => !b.finished);
+        if (rem.length > 0) {
+          rem.sort((a, b) => b.y - a.y);
+          const focusY = rem[0].y;
+          const targetCam = Math.max(0, Math.min(s.worldH - engine.h, focusY - engine.h * 0.55));
+          s.camY += (targetCam - s.camY) * Math.min(1, dt * 5.5);
+        }
+
+        if (s.finishedList.length >= s.balls.length) {
+          finishGame(s.finishedList);
+        }
+      }
+
+      function drawPinball(ctx) {
+        const s = engine.state;
+        const W = engine.w;
+        const H = engine.h;
+
+        ctx.fillStyle = '#090f1d';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.translate(0, -s.camY);
+
+        // Background grid lines
+        ctx.strokeStyle = 'rgba(51, 65, 85, 0.25)';
+        ctx.lineWidth = 1;
+        for (let y = 100; y < s.worldH; y += 120) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          ctx.stroke();
+        }
+
+        // Funnel walls
+        const funnelStart = s.finishY - 140;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(6, funnelStart);
+        ctx.lineTo(6 + W * 0.24, s.finishY);
+        ctx.moveTo(W - 6, funnelStart);
+        ctx.lineTo(W - 6 - W * 0.24, s.finishY);
+        ctx.stroke();
+
+        // Finish Line
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+        ctx.fillRect(0, s.finishY, W, 30);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.setLineDash([8, 6]);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, s.finishY);
+        ctx.lineTo(W, s.finishY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('☕ FINISH LINE ☕', W / 2, s.finishY + 20);
+
+        // Pegs & Bumpers
+        for (const p of s.pegs) {
+          if (p.y < s.camY - 30 || p.y > s.camY + H + 30) continue;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r + p.pulse * 4, 0, Math.PI * 2);
+          if (p.bumper) {
+            ctx.fillStyle = p.pulse > 0.1 ? '#fbbf24' : '#ec4899';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#fde68a';
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = '#475569';
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = '#94a3b8';
+            ctx.stroke();
+          }
+        }
+
+        // Spinners
+        for (const sp of s.spinners) {
+          if (sp.y < s.camY - 70 || sp.y > s.camY + H + 70) continue;
+          const cos = Math.cos(sp.angle);
+          const sin = Math.sin(sp.angle);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 7;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sp.x - cos * sp.len, sp.y - sin * sp.len);
+          ctx.lineTo(sp.x + cos * sp.len, sp.y + sin * sp.len);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fill();
+        }
+
+        // Balls
+        for (const b of s.balls) {
+          if (b.finished) continue;
+          if (b.y < s.camY - 30 || b.y > s.camY + H + 30) continue;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = b.token.color;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = `800 ${b.r < 11 ? 9.5 : 10.5}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(b.token.label, b.x, b.y - b.r - 3);
+        }
+
+        ctx.restore();
+
+        // Right-side Minimap
+        const mx = W - 12;
+        const my = 16;
+        const mh = H - 32;
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';
+        ctx.fillRect(mx - 4, my, 8, mh);
+        for (const b of s.balls) {
+          if (b.finished) continue;
+          const py = my + Math.min(1, b.y / s.finishY) * mh;
+          ctx.fillStyle = b.token.color;
+          ctx.beginPath();
+          ctx.arc(mx, py, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      /* ================= MODE 2: RANDOM RACE ================= */
+      function initRace() {
+        const runners = engine.tokens.map((tok, i) => ({
+          token: tok,
+          lane: i,
+          progress: 0, // 0..100
+          baseSpeed: 5.0 + Math.random() * 1.4, // ~16-20s to reach 100
+          effect: null,
+          effectTimer: 0,
+          finished: false,
+          rank: 0
+        }));
+
+        engine.state = {
+          runners,
+          finishedList: [],
+          eventCooldown: 0.7,
+          elapsed: 0
+        };
+      }
+
+      function stepRace(dt) {
+        const s = engine.state;
+        s.elapsed += dt;
+        s.eventCooldown -= dt;
+
+        const active = s.runners.filter(r => !r.finished);
+
+        // Trigger dramatic random events
+        if (s.eventCooldown <= 0 && active.length > 0) {
+          s.eventCooldown = 0.65 + Math.random() * 0.55;
+          const sorted = [...active].sort((a, b) => b.progress - a.progress);
+          const pick = active[Math.floor(Math.random() * active.length)];
+          const roll = Math.random();
+
+          if (roll < 0.25) {
+            pick.effect = { icon: '⚡', name: '카페인 부스터', mult: 2.35, color: '#38bdf8' };
+            pick.effectTimer = 1.6;
+            updateHUD(`⚡ ${pick.token.label} 카페인 부스터 급가속!`);
+          } else if (roll < 0.48) {
+            pick.effect = { icon: '🍌', name: '바나나 미끄러짐', mult: 0.25, color: '#facc15' };
+            pick.effectTimer = 1.4;
+            updateHUD(`🍌 ${pick.token.label} 바나나 껍질 밟고 미끄러짐!`);
+          } else if (roll < 0.66) {
+            pick.effect = { icon: '💤', name: '갑자기 낮잠', mult: 0, color: '#94a3b8' };
+            pick.effectTimer = 1.3;
+            updateHUD(`💤 ${pick.token.label} 식곤증으로 잠시 낮잠...`);
+          } else if (roll < 0.86) {
+            const tail = sorted[sorted.length - 1];
+            tail.effect = { icon: '🚀', name: '하위권 역전 로켓', mult: 3.1, color: '#f472b6' };
+            tail.effectTimer = 1.7;
+            updateHUD(`🚀 꼴찌 ${tail.token.label} 역전 로켓 발사!`);
+          } else {
+            const leader = sorted[0];
+            leader.effect = { icon: '↩️', name: '잠깐 역주행', mult: -0.75, color: '#fb7185' };
+            leader.effectTimer = 1.0;
+            updateHUD(`↩️ 선두 ${leader.token.label} 지갑 두고 와서 역주행!`);
+          }
+        }
+
+        // Move runners
+        for (const r of active) {
+          let mult = 1;
+          if (r.effectTimer > 0) {
+            r.effectTimer -= dt;
+            mult = r.effect.mult;
+            if (r.effectTimer <= 0) r.effect = null;
+          }
+          const jitter = (Math.random() - 0.45) * 2.2;
+          const tailBoost = s.elapsed > 17 ? 1.5 : 1.0;
+          r.progress += (r.baseSpeed * mult + jitter) * tailBoost * dt;
+          r.progress = Math.max(0, r.progress);
+
+          if (r.progress >= 100) {
+            r.progress = 100;
+            r.finished = true;
+            s.finishedList.push(r.token);
+            r.rank = s.finishedList.length;
+            setRank(r.rank, r.token);
+            const isWin = engine.targetRanks.includes(r.rank);
+            updateHUD(isWin
+              ? `🔥 ${r.rank}위 ${r.token.label} 결승선 통과! (당첨 순번!)`
+              : `🏁 ${r.rank}위 ${r.token.label} 완주!`);
+          }
+        }
+
+        if (s.finishedList.length >= s.runners.length) {
+          finishGame(s.finishedList);
+        }
+      }
+
+      function drawRace(ctx) {
+        const s = engine.state;
+        const W = engine.w;
+        const H = engine.h;
+        const N = s.runners.length;
+
+        ctx.fillStyle = '#090f1d';
+        ctx.fillRect(0, 0, W, H);
+
+        const padTop = 14;
+        const padBottom = 14;
+        const usableH = H - padTop - padBottom;
+        const rowH = Math.max(15, Math.min(44, usableH / N));
+        const leftX = 68;
+        const rightX = W - 24;
+        const trackW = rightX - leftX;
+
+        // Finish line
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(rightX, padTop);
+        ctx.lineTo(rightX, padTop + rowH * N);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Distance markers
+        ctx.strokeStyle = 'rgba(71, 85, 105, 0.35)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(p => {
+          const x = leftX + trackW * p;
+          ctx.beginPath();
+          ctx.moveTo(x, padTop);
+          ctx.lineTo(x, padTop + rowH * N);
+          ctx.stroke();
+        });
+
+        const fontSize = Math.max(9.5, Math.min(12, rowH * 0.48));
+        s.runners.forEach((r, idx) => {
+          const y = padTop + idx * rowH;
+          const cy = y + rowH / 2;
+
+          // Lane zebra
+          ctx.fillStyle = idx % 2 === 0 ? 'rgba(30, 41, 59, 0.55)' : 'rgba(15, 23, 42, 0.55)';
+          ctx.fillRect(6, y + 1, W - 12, rowH - 2);
+
+          // Progress fill
+          const curX = leftX + (r.progress / 100) * trackW;
+          ctx.fillStyle = r.effect ? `${r.effect.color}33` : `${r.token.color}26`;
+          ctx.fillRect(leftX, y + 2, Math.max(2, curX - leftX), rowH - 4);
+
+          // Name label on left
+          ctx.fillStyle = r.finished ? '#94a3b8' : r.token.color;
+          ctx.font = `800 ${fontSize}px sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(r.token.label, 10, cy);
+
+          // Runner dot / marker
+          const rad = Math.max(5.5, Math.min(11, rowH * 0.34));
+          ctx.beginPath();
+          ctx.arc(curX, cy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = r.token.color;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+
+          // Effect icon or Rank badge
+          if (r.finished) {
+            ctx.fillStyle = engine.targetRanks.includes(r.rank) ? '#fbbf24' : '#cbd5e1';
+            ctx.font = `900 ${fontSize}px sans-serif`;
+            ctx.textAlign = 'right';
+            ctx.fillText(`${r.rank}위`, rightX - 6, cy);
+          } else if (r.effect) {
+            ctx.font = `${Math.max(11, rowH * 0.52)}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.fillText(r.effect.icon, Math.max(leftX + 12, curX - rad - 10), cy);
+          }
+        });
+      }
+
+      /* ================= MODE 3: SURVIVAL ================= */
+      function initSurvival() {
+        const W = engine.w;
+        const H = engine.h;
+        const N = engine.tokens.length;
+        const cx = W / 2;
+        const cy = H / 2;
+        const maxR = Math.min(W, H) * 0.45;
+        const pr = N > 22 ? 9 : N > 14 ? 11 : 13;
+
+        const players = engine.tokens.map((tok, i) => {
+          const ang = (i / N) * Math.PI * 2;
+          const dist = maxR * (0.25 + Math.random() * 0.55);
+          return {
+            token: tok,
+            x: cx + Math.cos(ang) * dist,
+            y: cy + Math.sin(ang) * dist,
+            vx: (Math.random() - 0.5) * 90,
+            vy: (Math.random() - 0.5) * 90,
+            r: pr,
+            alive: true
+          };
+        });
+
+        engine.state = {
+          cx,
+          cy,
+          maxR,
+          zoneR: maxR,
+          players,
+          bombs: [],
+          particles: [],
+          eliminated: [], // first eliminated = rank N, last survivor = rank 1
+          bombTimer: 0.9,
+          elapsed: 0
+        };
+      }
+
+      function stepSurvival(dt) {
+        const s = engine.state;
+        s.elapsed += dt;
+        const alive = s.players.filter(p => p.alive);
+        const total = s.players.length;
+
+        // Shrink safe zone over ~20s
+        const minZone = 34;
+        s.zoneR = Math.max(minZone, s.maxR - s.elapsed * ((s.maxR - minZone) / 20));
+
+        // Spawn coffee bombs scaled by alive count
+        s.bombTimer -= dt;
+        if (s.bombTimer <= 0 && alive.length > 1) {
+          const batch = alive.length > 16 ? 3 : alive.length > 7 ? 2 : 1;
+          for (let k = 0; k < batch; k++) {
+            const target = alive[Math.floor(Math.random() * alive.length)];
+            const jitter = s.zoneR * 0.25;
+            const bx = target.x + (Math.random() - 0.5) * jitter;
+            const by = target.y + (Math.random() - 0.5) * jitter;
+            s.bombs.push({
+              x: bx,
+              y: by,
+              r: Math.max(24, Math.min(46, s.zoneR * 0.28)),
+              fuse: 1.05,
+              maxFuse: 1.05,
+              exploded: false,
+              flash: 0
+            });
+          }
+          s.bombTimer = Math.max(0.45, 1.15 - Math.min(0.65, total * 0.02));
+        }
+
+        // Move alive players with simple dodge + zone attraction
+        for (const p of alive) {
+          // Random wander
+          p.vx += (Math.random() - 0.5) * 320 * dt;
+          p.vy += (Math.random() - 0.5) * 320 * dt;
+
+          // Pull gently toward safe center if near edge
+          const dxC = s.cx - p.x;
+          const dyC = s.cy - p.y;
+          const distC = Math.hypot(dxC, dyC);
+          if (distC > s.zoneR * 0.72) {
+            p.vx += (dxC / Math.max(1, distC)) * 220 * dt;
+            p.vy += (dyC / Math.max(1, distC)) * 220 * dt;
+          }
+
+          // Dodge active warning bombs slightly
+          for (const b of s.bombs) {
+            if (b.exploded) continue;
+            const dx = p.x - b.x;
+            const dy = p.y - b.y;
+            const d = Math.hypot(dx, dy);
+            if (d < b.r + 18 && d > 0.1) {
+              p.vx += (dx / d) * 145 * dt;
+              p.vy += (dy / d) * 145 * dt;
+            }
+          }
+
+          const spd = Math.hypot(p.vx, p.vy);
+          const maxSpd = 125;
+          if (spd > maxSpd) {
+            p.vx = (p.vx / spd) * maxSpd;
+            p.vy = (p.vy / spd) * maxSpd;
+          }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          // Keep inside canvas
+          p.x = Math.max(p.r + 6, Math.min(engine.w - p.r - 6, p.x));
+          p.y = Math.max(p.r + 6, Math.min(engine.h - p.r - 6, p.y));
+
+          // Outside safe zone elimination
+          if (Math.hypot(p.x - s.cx, p.y - s.cy) > s.zoneR + p.r * 0.6) {
+            eliminatePlayer(p, '자기장 밖 탈락');
+          }
+        }
+
+        // Update bombs
+        for (const b of s.bombs) {
+          if (!b.exploded) {
+            b.fuse -= dt;
+            if (b.fuse <= 0) {
+              b.exploded = true;
+              b.flash = 0.35;
+              const curAlive = s.players.filter(p => p.alive);
+              for (const p of curAlive) {
+                if (s.players.filter(x => x.alive).length <= 1) break;
+                if (Math.hypot(p.x - b.x, p.y - b.y) <= b.r + p.r * 0.5) {
+                  eliminatePlayer(p, '커피 폭탄 피격');
+                }
+              }
+            }
+          } else {
+            b.flash -= dt;
+          }
+        }
+        s.bombs = s.bombs.filter(b => !b.exploded || b.flash > 0);
+
+        // Update particles
+        s.particles.forEach(pt => {
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+        });
+        s.particles = s.particles.filter(pt => pt.life > 0);
+
+        // Check if 1 survivor left
+        const rem = s.players.filter(p => p.alive);
+        if (rem.length <= 1) {
+          const ordered = [];
+          if (rem.length === 1) {
+            setRank(1, rem[0].token);
+            ordered.push(rem[0].token);
+          }
+          for (let i = s.eliminated.length - 1; i >= 0; i--) {
+            ordered.push(s.eliminated[i]);
+          }
+          finishGame(ordered);
+        }
+      }
+
+      function eliminatePlayer(p, reason) {
+        if (!p.alive) return;
+        const s = engine.state;
+        const aliveBefore = s.players.filter(x => x.alive).length;
+        if (aliveBefore <= 1) return;
+        p.alive = false;
+        const assignedRank = aliveBefore; // e.g. first out = Nth place
+        s.eliminated.push(p.token);
+        setRank(assignedRank, p.token);
+        const isWin = engine.targetRanks.includes(assignedRank);
+        updateHUD(isWin
+          ? `🔥 ${p.token.label} ${reason} → ${assignedRank}위 (당첨 순번!)`
+          : `💥 ${p.token.label} ${reason} (${assignedRank}위)`);
+
+        for (let i = 0; i < 10; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = 50 + Math.random() * 110;
+          s.particles.push({
+            x: p.x,
+            y: p.y,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp,
+            color: p.token.color,
+            life: 0.45
+          });
+        }
+      }
+
+      function drawSurvival(ctx) {
+        const s = engine.state;
+        const W = engine.w;
+        const H = engine.h;
+
+        ctx.fillStyle = '#090f1d';
+        ctx.fillRect(0, 0, W, H);
+
+        // Danger outer tint
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.14)';
+        ctx.fillRect(0, 0, W, H);
+
+        // Safe zone circle
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(s.cx, s.cy, s.zoneR, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#38bdf8';
+        ctx.stroke();
+        ctx.restore();
+
+        // Bombs
+        for (const b of s.bombs) {
+          if (!b.exploded) {
+            const prog = 1 - b.fuse / b.maxFuse;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(251, 113, 133, ${0.12 + prog * 0.25})`;
+            ctx.fill();
+            ctx.strokeStyle = '#fb7185';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r * prog, 0, Math.PI * 2);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r * 1.15, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(251, 191, 36, ${b.flash * 2.2})`;
+            ctx.fill();
+          }
+        }
+
+        // Particles
+        for (const pt of s.particles) {
+          ctx.globalAlpha = Math.max(0, pt.life * 2);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Alive players
+        for (const p of s.players) {
+          if (!p.alive) continue;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.token.color;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = `800 ${p.r < 10 ? 9.5 : 10.5}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(p.token.label, p.x, p.y - p.r - 4);
+        }
+      }
+
+      /* ================= MODE 4: CLAW MACHINE ================= */
+      function initClaw() {
+        const W = engine.w;
+        const H = engine.h;
+        const N = engine.tokens.length;
+        const capR = N > 22 ? 14 : N > 14 ? 17 : 21;
+        const floorY = H - 24;
+        const chuteW = 72;
+        const playLeft = chuteW + capR + 10;
+        const playRight = W - capR - 12;
+
+        const capsules = engine.tokens.map((tok, i) => {
+          const cols = Math.max(3, Math.floor((playRight - playLeft) / (capR * 1.85)));
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const x = playLeft + (col / Math.max(1, cols - 1)) * (playRight - playLeft) + (Math.random() - 0.5) * 10;
+          const y = floorY - capR - row * (capR * 1.65);
+          return {
+            token: tok,
+            x: Math.max(playLeft, Math.min(playRight, x)),
+            y: Math.max(H * 0.42, y),
+            homeY: Math.max(H * 0.42, y),
+            r: capR,
+            picked: false
+          };
+        });
+
+        // Scale claw speed so total duration stays ~16-22s even for 25-30 tokens
+        const speedMult = Math.max(1, Math.min(3.4, N / 7.5));
+
+        engine.state = {
+          chuteW,
+          floorY,
+          railY: 46,
+          clawX: W * 0.55,
+          clawY: 66,
+          openAmt: 1, // 1 open, 0 closed
+          phase: 'aim', // aim | drop | grab | lift | slip | carry | release
+          targetCap: null,
+          willSlip: false,
+          slipY: 0,
+          waitTimer: 0,
+          capsules,
+          pickedList: [],
+          speedMult
+        };
+        pickNextClawTarget();
+      }
+
+      function pickNextClawTarget() {
+        const s = engine.state;
+        const avail = s.capsules.filter(c => !c.picked);
+        if (avail.length === 0) {
+          finishGame(s.pickedList);
+          return;
+        }
+        const t = avail[Math.floor(Math.random() * avail.length)];
+        s.targetCap = t;
+        // Slip suspense only occasionally (and rarer when many tokens)
+        const slipChance = avail.length > 1 ? Math.max(0.12, 0.32 - s.capsules.length * 0.008) : 0;
+        s.willSlip = Math.random() < slipChance;
+        s.slipY = s.railY + 90 + Math.random() * 65;
+        s.phase = 'aim';
+      }
+
+      function stepClaw(dt) {
+        const s = engine.state;
+        const sm = s.speedMult;
+        const moveXSpd = 260 * sm;
+        const moveYSpd = 290 * sm;
+        const t = s.targetCap;
+        if (!t) return;
+
+        if (s.phase === 'aim') {
+          s.openAmt = Math.min(1, s.openAmt + dt * 4 * sm);
+          const dx = t.x - s.clawX;
+          if (Math.abs(dx) <= moveXSpd * dt) {
+            s.clawX = t.x;
+            s.phase = 'drop';
+          } else {
+            s.clawX += Math.sign(dx) * moveXSpd * dt;
+          }
+        } else if (s.phase === 'drop') {
+          const targetY = t.y - t.r * 0.4;
+          s.clawY += moveYSpd * dt;
+          if (s.clawY >= targetY) {
+            s.clawY = targetY;
+            s.phase = 'grab';
+            s.waitTimer = 0.22 / sm;
+          }
+        } else if (s.phase === 'grab') {
+          s.openAmt = Math.max(0, s.openAmt - dt * 5 * sm);
+          s.waitTimer -= dt;
+          if (s.waitTimer <= 0) {
+            s.phase = 'lift';
+            updateHUD(`🕹️ ${t.token.label} 캡슐을 집어 올리는 중...`);
+          }
+        } else if (s.phase === 'lift') {
+          s.clawY -= moveYSpd * 0.85 * dt;
+          t.x = s.clawX;
+          t.y = s.clawY + t.r * 0.55;
+          if (s.willSlip && s.clawY <= s.slipY) {
+            s.willSlip = false;
+            s.phase = 'slip';
+            s.openAmt = 1;
+            updateHUD(`😱 앗! ${t.token.label} 캡슐이 힘없이 미끄러져 떨어집니다!`);
+          } else if (s.clawY <= s.railY + 24) {
+            s.clawY = s.railY + 24;
+            t.y = s.clawY + t.r * 0.55;
+            s.phase = 'carry';
+          }
+        } else if (s.phase === 'slip') {
+          t.y += 420 * dt;
+          s.clawY = Math.max(s.railY + 24, s.clawY - moveYSpd * dt);
+          if (t.y >= t.homeY) {
+            t.y = t.homeY;
+            pickNextClawTarget();
+          }
+        } else if (s.phase === 'carry') {
+          const dropX = s.chuteW * 0.5;
+          const dx = dropX - s.clawX;
+          if (Math.abs(dx) <= moveXSpd * dt) {
+            s.clawX = dropX;
+            t.x = s.clawX;
+            s.phase = 'release';
+            s.openAmt = 1;
+          } else {
+            s.clawX += Math.sign(dx) * moveXSpd * dt;
+            t.x = s.clawX;
+          }
+        } else if (s.phase === 'release') {
+          t.y += 520 * sm * dt;
+          if (t.y >= s.floorY) {
+            t.picked = true;
+            s.pickedList.push(t.token);
+            const rank = s.pickedList.length;
+            setRank(rank, t.token);
+            const isWin = engine.targetRanks.includes(rank);
+            updateHUD(isWin
+              ? `🔥 ${rank}위 ${t.token.label} 뽑기 성공! (당첨 순번!)`
+              : `🎁 ${rank}위 ${t.token.label} 추출 완료!`);
+            pickNextClawTarget();
+          }
+        }
+      }
+
+      function drawClaw(ctx) {
+        const s = engine.state;
+        const W = engine.w;
+        const H = engine.h;
+
+        ctx.fillStyle = '#090f1d';
+        ctx.fillRect(0, 0, W, H);
+
+        // Chute box on left
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.1)';
+        ctx.fillRect(6, 120, s.chuteW - 8, H - 140);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(6, 120, s.chuteW - 8, H - 140);
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('배출구', s.chuteW / 2, H - 40);
+
+        // Top rail
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(10, s.railY - 5, W - 20, 10);
+
+        // Floor
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(s.chuteW + 4, s.floorY, W - s.chuteW - 10, 16);
+
+        // Rope & Claw carriage
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(s.clawX, s.railY);
+        ctx.lineTo(s.clawX, s.clawY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(s.clawX - 14, s.railY - 10, 28, 18);
+
+        // Claw arms
+        const spread = 12 + s.openAmt * 14;
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.clawX, s.clawY);
+        ctx.lineTo(s.clawX - spread, s.clawY + 14);
+        ctx.lineTo(s.clawX - spread * 0.55, s.clawY + 26);
+        ctx.moveTo(s.clawX, s.clawY);
+        ctx.lineTo(s.clawX + spread, s.clawY + 14);
+        ctx.lineTo(s.clawX + spread * 0.55, s.clawY + 26);
+        ctx.stroke();
+
+        // Capsules
+        for (const c of s.capsules) {
+          if (c.picked) continue;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fillStyle = c.token.color;
+          ctx.fill();
+          // Glassy top half highlight
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, Math.PI, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `900 ${c.r < 16 ? 9 : 10.5}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(c.token.label, c.x, c.y + 1);
+        }
+      }
+
+      /* ================= LOOP DISPATCHER ================= */
+      function initModeState() {
+        if (engine.mode === 'pinball') initPinball();
+        else if (engine.mode === 'race') initRace();
+        else if (engine.mode === 'survival') initSurvival();
+        else initClaw();
+      }
+
+      function gameLoop(ts) {
+        if (!engine.running) return;
+        if (!engine.lastTs) engine.lastTs = ts;
+        const rawDt = Math.min(0.05, (ts - engine.lastTs) / 1000);
+        engine.lastTs = ts;
+        const dt = rawDt * engine.speed;
+
+        if (engine.mode === 'pinball') stepPinball(dt);
+        else if (engine.mode === 'race') stepRace(dt);
+        else if (engine.mode === 'survival') stepSurvival(dt);
+        else stepClaw(dt);
+
+        if (!engine.running) return;
+
+        const ctx = engine.ctx;
+        ctx.save();
+        ctx.scale(engine.dpr, engine.dpr);
+        if (engine.mode === 'pinball') drawPinball(ctx);
+        else if (engine.mode === 'race') drawRace(ctx);
+        else if (engine.mode === 'survival') drawSurvival(ctx);
+        else drawClaw(ctx);
+        ctx.restore();
+
+        engine.raf = requestAnimationFrame(gameLoop);
+      }
+
+      /* ================= RESULT & HISTORY ================= */
+      function saveCurrentResultToHistory() {
+        if (!currentResult) return;
+        const recId = `rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        const record = {
+          id: recId,
+          timestamp: currentResult.timestamp,
+          month: getMonthKey(new Date(currentResult.timestamp)),
+          mode: currentResult.mode,
+          targetRanks: currentResult.targetRanks,
+          participants: [...new Set(currentResult.rows.map(r => r.token.name))],
+          winners: currentResult.winners.map(w => ({
+            name: w.name,
+            ranks: w.ranks,
+            winTimes: w.winTimes
+          }))
+        };
+        history.unshift(record);
+        saveHistory();
+        currentSavedRecordId = recId;
+      }
+
+      function openResultModal() {
+        const res = currentResult;
+        if (!res) return;
+
+        document.getElementById('resultMeta').textContent =
+          `${MODE_INFO[res.mode].icon} ${MODE_INFO[res.mode].name} · ${formatDateTime(res.timestamp)} · 당첨 순번 ${res.targetRanks.map(r => r + '위').join(', ')}`;
+
+        const wBox = document.getElementById('winnerCards');
+        wBox.innerHTML = '';
+        res.winners.forEach(w => {
+          const card = document.createElement('div');
+          card.className = 'winner-box';
+          const note = w.winTimes > 1
+            ? `×${w.winTimes} 중복 당첨`
+            : w.inheritedFrom.length > 0
+            ? `${w.inheritedFrom.map(x => x + '위').join(',')} 중복→승계`
+            : '오늘의 커피 기부자 ☕';
+          card.innerHTML = `
+            <div class="winner-rank-tag">${w.ranks.map(r => r + '위').join(' · ')}</div>
+            <div class="winner-name-big">${escapeHTML(w.name)}</div>
+            <div class="winner-note">${escapeHTML(note)}</div>
+          `;
+          wBox.appendChild(card);
+        });
+
+        const list = document.getElementById('fullRankList');
+        list.innerHTML = '';
+        res.rows.forEach(r => {
+          const row = document.createElement('div');
+          row.className = `full-rank-row${r.isWinner ? ' is-winner' : r.isDupSkipped ? ' is-dup' : ''}`;
+          const badge = r.isWinner
+            ? (r.inheritedFrom ? '★승계' : '★당첨')
+            : r.isDupSkipped ? '중복→승계' : '';
+          row.innerHTML = `
+            <span>${r.rank}위 ${escapeHTML(r.token.label)}</span>
+            <span style="font-size:10px;">${badge}</span>
+          `;
+          list.appendChild(row);
+        });
+
+        const undoBtn = document.getElementById('undoSaveBtn');
+        const statusTxt = document.getElementById('saveStatusText');
+        if (currentSavedRecordId) {
+          statusTxt.textContent = '✅ 월간 기부왕 전적에 자동 저장됨';
+          undoBtn.style.display = 'inline-block';
+        } else {
+          statusTxt.textContent = '⚪ 이번 경기 기록이 취소되었습니다';
+          undoBtn.style.display = 'none';
+        }
+
+        document.getElementById('resultModal').classList.add('open');
+      }
+
+      /* ================= HIGH-RES PNG RESULT EXPORT ================= */
+      function exportResultPNG() {
+        const res = currentResult;
+        if (!res) return;
+
+        const scale = 2;
+        const W = 540;
+        const twoCol = res.rows.length > 10;
+        const rankRowsCount = twoCol ? Math.ceil(res.rows.length / 2) : res.rows.length;
+        const winnerGridRows = Math.ceil(res.winners.length / 2);
+
+        const headerH = 110;
+        const winnersH = 44 + winnerGridRows * 86;
+        const ranksH = 48 + rankRowsCount * 32 + 16;
+        const footerH = 74;
+        const H = headerH + winnersH + ranksH + footerH;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W * scale;
+        canvas.height = H * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        // Background
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer neon frame
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 4;
+        roundRect(ctx, 12, 12, W - 24, H - 24, 20);
+        ctx.stroke();
+
+        // Header
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '900 24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('☕ 부서 커피 내기 결과표', W / 2, 54);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 13px sans-serif';
+        ctx.fillText(
+          `${MODE_INFO[res.mode].icon} ${MODE_INFO[res.mode].name}  |  ${formatDateTime(res.timestamp)}`,
+          W / 2, 80
+        );
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText(
+          `참가 ${res.totalMembers}명 (총 ${res.totalTokens}말) · 당첨 순번: ${res.targetRanks.map(r => r + '위').join(', ')}`,
+          W / 2, 100
+        );
+
+        // Winner Cards
+        let y = headerH + 14;
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '800 15px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('🎉 오늘의 커피 당첨자', 30, y + 12);
+        y += 26;
+
+        const cols = res.winners.length === 1 ? 1 : 2;
+        const cardW = (W - 60 - (cols - 1) * 12) / cols;
+        res.winners.forEach((w, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const cx = 30 + col * (cardW + 12);
+          const cy = y + row * 84;
+
+          ctx.fillStyle = '#1e293b';
+          roundRect(ctx, cx, cy, cardW, 74, 14);
+          ctx.fill();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = '800 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(w.ranks.map(r => r + '위').join(' · '), cx + cardW / 2, cy + 22);
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '900 22px sans-serif';
+          ctx.fillText(w.name, cx + cardW / 2, cy + 48);
+
+          const note = w.winTimes > 1
+            ? `×${w.winTimes} 중복 당첨`
+            : w.inheritedFrom.length ? '중복→승계 당첨' : '잘 마시겠습니다!';
+          ctx.fillStyle = '#f472b6';
+          ctx.font = '700 11px sans-serif';
+          ctx.fillText(note, cx + cardW / 2, cy + 65);
+        });
+
+        // Full Rank List
+        y = headerH + winnersH + 10;
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '800 15px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('📋 전체 최종 순위표', 30, y + 14);
+        y += 28;
+
+        const rColW = twoCol ? (W - 72) / 2 : (W - 60);
+        res.rows.forEach((r, idx) => {
+          const col = twoCol ? Math.floor(idx / rankRowsCount) : 0;
+          const row = twoCol ? idx % rankRowsCount : idx;
+          const rx = 30 + col * (rColW + 12);
+          const ry = y + row * 32;
+
+          ctx.fillStyle = r.isWinner ? 'rgba(245, 158, 11, 0.22)' : '#1e293b';
+          roundRect(ctx, rx, ry, rColW, 26, 8);
+          ctx.fill();
+          if (r.isWinner) {
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = r.isWinner ? '#fbbf24' : r.isDupSkipped ? '#f472b6' : '#e2e8f0';
+          ctx.font = `${r.isWinner ? '800' : '600'} 13px sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillText(`${r.rank}위  ${r.token.label}`, rx + 10, ry + 17);
+
+          const tag = r.isWinner ? (r.inheritedFrom ? '★승계' : '★당첨') : r.isDupSkipped ? '중복→승계' : '';
+          if (tag) {
+            ctx.textAlign = 'right';
+            ctx.font = '800 11px sans-serif';
+            ctx.fillText(tag, rx + rColW - 10, ry + 17);
+          }
+        });
+
+        // Footer Stamp
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '900 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('☕ 맛있게 잘 마시겠습니다! ☕', W / 2, H - 36);
+
+        const d = new Date(res.timestamp);
+        const fname = `coffee-bet-result-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}.png`;
+        const link = document.createElement('a');
+        link.download = fname;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('📸 결과 이미지가 저장되었습니다!');
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      /* ================= STATS VIEW ================= */
+      function renderStats(selectedMonth = null) {
+        const monthSet = new Set([getMonthKey()]);
+        history.forEach(h => monthSet.add(h.month));
+        const months = Array.from(monthSet).sort().reverse();
+
+        const sel = document.getElementById('monthSelect');
+        const targetMonth = selectedMonth && months.includes(selectedMonth)
+          ? selectedMonth
+          : (months.includes(sel.value) ? sel.value : months[0]);
+
+        sel.innerHTML = months.map(m => {
+          const [y, mo] = m.split('-');
+          return `<option value="${m}" ${m === targetMonth ? 'selected' : ''}>${y}년 ${Number(mo)}월</option>`;
+        }).join('');
+
+        const records = history.filter(h => h.month === targetMonth);
+        document.getElementById('monthGamesBadge').textContent = `${records.length}판`;
+
+        const statsMap = {};
+        records.forEach(rec => {
+          (rec.participants || []).forEach(name => {
+            if (!statsMap[name]) statsMap[name] = { name, wins: 0, games: 0 };
+            statsMap[name].games += 1;
+          });
+          (rec.winners || []).forEach(w => {
+            if (!statsMap[w.name]) statsMap[w.name] = { name: w.name, wins: 0, games: 1 };
+            statsMap[w.name].wins += (w.winTimes || 1);
+          });
+        });
+
+        const list = Object.values(statsMap).sort((a, b) => b.wins - a.wins || b.games - a.games);
+
+        // Podium
+        const podium = document.getElementById('podiumBox');
+        if (list.length === 0 || list[0].wins === 0) {
+          podium.innerHTML = '<div class="empty-msg" style="grid-column:1/-1;">이달의 커피 기부 기록이 아직 없습니다 ☕</div>';
+        } else {
+          const slots = [
+            { item: list[1], medal: '🥈', cls: '' },
+            { item: list[0], medal: '🥇', cls: 'first' },
+            { item: list[2], medal: '🥉', cls: '' }
+          ];
+          podium.innerHTML = slots.map(s => `
+            <div class="podium-card ${s.cls}">
+              <div class="podium-medal">${s.medal}</div>
+              <div class="podium-name">${s.item ? escapeHTML(s.item.name) : '-'}</div>
+              <div class="podium-count">${s.item ? `${s.item.wins}회` : '-'}</div>
+            </div>
+          `).join('');
+        }
+
+        // Leaderboard
+        const lb = document.getElementById('leaderboardBox');
+        if (list.length === 0) {
+          lb.innerHTML = '<div class="empty-msg">내기 게임을 진행하면 자동으로 집계됩니다.</div>';
+        } else {
+          const maxW = Math.max(1, list[0].wins);
+          lb.innerHTML = list.map((item, idx) => {
+            const rate = item.games ? Math.round((item.wins / item.games) * 100) : 0;
+            const pct = Math.round((item.wins / maxW) * 100);
+            return `
+              <div class="stat-row">
+                <div class="stat-row-top">
+                  <span>${idx + 1}. ${escapeHTML(item.name)}</span>
+                  <span><strong style="color:#fbbf24">${item.wins}회</strong> <span style="color:#94a3b8;font-size:11px;">(${item.games}판 · ${rate}%)</span></span>
+                </div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // History logs
+        const hb = document.getElementById('historyBox');
+        if (records.length === 0) {
+          hb.innerHTML = '<div class="empty-msg">최근 내기 기록이 없습니다.</div>';
+        } else {
+          hb.innerHTML = '';
+          records.forEach(rec => {
+            const div = document.createElement('div');
+            div.className = 'log-item';
+            const modeLabel = MODE_INFO[rec.mode] ? `${MODE_INFO[rec.mode].icon} ${MODE_INFO[rec.mode].name}` : rec.mode;
+            const winStr = (rec.winners || []).map(w => `${w.name}${w.winTimes > 1 ? `×${w.winTimes}` : ''}`).join(', ');
+            div.innerHTML = `
+              <div>
+                <div class="log-meta">${formatDateTime(rec.timestamp)} · ${modeLabel}</div>
+                <div class="log-winners">☕ ${escapeHTML(winStr)}</div>
+              </div>
+              <button class="chip-btn danger" data-del-rec="${rec.id}">삭제</button>
+            `;
+            div.querySelector('button').addEventListener('click', () => {
+              history = history.filter(h => h.id !== rec.id);
+              saveHistory();
+              renderStats(targetMonth);
+              renderLobby();
+              showToast('기록을 삭제했습니다.');
+            });
+            hb.appendChild(div);
+          });
+        }
+      }
+
+      /* ================= VIEW SWITCHING & EVENTS ================= */
+      function switchView(name) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(`${name}View`).classList.add('active');
+
+        const nav = document.getElementById('mainNav');
+        nav.style.visibility = name === 'game' ? 'hidden' : 'visible';
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === name);
+        });
+
+        if (name === 'lobby') renderLobby();
+        if (name === 'stats') renderStats();
+      }
+
+      // Nav tabs
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.tab));
+      });
+
+      // Add member
+      function handleAddMember() {
+        const inp = document.getElementById('newMemberInput');
+        const name = inp.value.trim();
+        if (!name) return;
+        if (members.some(m => m.name === name)) {
+          showToast('이미 등록된 이름입니다.');
+          return;
+        }
+        members.push({
+          id: `m_${Date.now()}`,
+          name,
+          color: COLORS[members.length % COLORS.length],
+          selected: true,
+          tokens: 1
+        });
+        inp.value = '';
+        saveMembers();
+        renderLobby();
+      }
+      document.getElementById('addMemberBtn').addEventListener('click', handleAddMember);
+      document.getElementById('newMemberInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') handleAddMember();
+      });
+
+      // Edit members
+      document.getElementById('editMembersBtn').addEventListener('click', (e) => {
+        editMode = !editMode;
+        e.target.textContent = editMode ? '완료' : '편집';
+        renderLobby();
+      });
+
+      // Bulk buttons
+      document.getElementById('selectAllBtn').addEventListener('click', () => {
+        members.forEach(m => { m.selected = true; });
+        saveMembers();
+        renderLobby();
+      });
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        members.forEach(m => { m.selected = false; });
+        saveMembers();
+        renderLobby();
+      });
+      document.querySelectorAll('[data-bulk-tokens]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = Number(btn.dataset.bulkTokens);
+          members.forEach(m => { if (m.selected) m.tokens = tk; });
+          saveMembers();
+          renderLobby();
+          showToast(`참가자 전원 ${tk}말로 설정했습니다.`);
+        });
+      });
+
+      // Mode selection
+      document.querySelectorAll('#modeGrid .mode-tile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          config.mode = btn.dataset.mode;
+          document.querySelectorAll('#modeGrid .mode-tile').forEach(x => x.classList.remove('selected'));
+          btn.classList.add('selected');
+          renderLobby();
+        });
+      });
+
+      // Winner count
+      document.querySelectorAll('#winnerCountGrid .opt-tile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          config.winnerCount = Number(btn.dataset.wcount);
+          renderLobby();
+        });
+      });
+
+      // Rule selection
+      document.querySelectorAll('#ruleGrid .opt-tile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          config.rule = btn.dataset.rule;
+          renderLobby();
+        });
+      });
+
+      // Random ranks
+      document.getElementById('randomRanksBtn').addEventListener('click', () => {
+        const total = getTotalTokens();
+        if (total < 2) return;
+        const pool = Array.from({ length: total }, (_, i) => i + 1);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        config.customRanks = pool.slice(0, config.winnerCount).sort((a, b) => a - b);
+        renderLobby();
+      });
+
+      // Duplicate toggle
+      document.getElementById('noDupBtn').addEventListener('click', () => {
+        config.noDuplicate = !config.noDuplicate;
+        renderLobby();
+      });
+
+      // Start / Game controls
+      document.getElementById('startGameBtn').addEventListener('click', startGame);
+      document.getElementById('speedBtn').addEventListener('click', () => {
+        engine.speed = engine.speed === 1 ? 2 : engine.speed === 2 ? 3 : 1;
+        updateSpeedBtn();
+      });
+      document.getElementById('skipBtn').addEventListener('click', skipToInstantResult);
+      document.getElementById('exitGameBtn').addEventListener('click', () => {
+        stopGame();
+        switchView('lobby');
+      });
+
+      // Result modal buttons
+      document.getElementById('saveResultImgBtn').addEventListener('click', exportResultPNG);
+      document.getElementById('undoSaveBtn').addEventListener('click', () => {
+        if (!currentSavedRecordId) return;
+        history = history.filter(h => h.id !== currentSavedRecordId);
+        saveHistory();
+        currentSavedRecordId = null;
+        openResultModal();
+        showToast('이번 경기 전적 저장을 취소했습니다.');
+      });
+      document.getElementById('backLobbyBtn').addEventListener('click', () => {
+        document.getElementById('resultModal').classList.remove('open');
+        switchView('lobby');
+      });
+      document.getElementById('replayBtn').addEventListener('click', () => {
+        document.getElementById('resultModal').classList.remove('open');
+        startGame();
+      });
+
+      // Stats controls
+      document.getElementById('monthSelect').addEventListener('change', e => renderStats(e.target.value));
+      document.getElementById('clearMonthBtn').addEventListener('click', () => {
+        const m = document.getElementById('monthSelect').value;
+        if (!confirm(`${m} 기록을 모두 삭제할까요?`)) return;
+        history = history.filter(h => h.month !== m);
+        saveHistory();
+        renderStats(m);
+        renderLobby();
+        showToast('이달 기록을 초기화했습니다.');
+      });
+      document.getElementById('clearAllStatsBtn').addEventListener('click', () => {
+        if (!confirm('전체 월간 기부왕 기록을 모두 초기화할까요?')) return;
+        history = [];
+        saveHistory();
+        renderStats();
+        renderLobby();
+        showToast('전체 전적을 초기화했습니다.');
+      });
+
+      // Backup export / import
+      document.getElementById('exportBackupBtn').addEventListener('click', () => {
+        const payload = JSON.stringify({ members, history, exportedAt: new Date().toISOString() }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `coffee-bet-backup-${getMonthKey()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('백업 JSON 파일을 저장했습니다.');
+      });
+      document.getElementById('importBackupBtn').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed.members)) {
+              members = parsed.members;
+              saveMembers();
+            }
+            if (Array.isArray(parsed.history)) {
+              history = parsed.history;
+              saveHistory();
+            }
+            renderStats();
+            renderLobby();
+            showToast('백업 데이터를 복원했습니다!');
+          } catch {
+            showToast('올바른 JSON 백업 파일이 아닙니다.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      window.addEventListener('resize', () => {
+        if (engine.running) resizeCanvas();
+      });
+
+      // Initial render
+      renderLobby();
+
+      // Register Service Worker for GitHub Pages / PWA
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
