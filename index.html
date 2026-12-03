@@ -1064,6 +1064,359 @@
       transform: translateX(-50%) translateY(0);
     }
 
+
+    .hud-btn.rec-active {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fca5a5;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rec-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: recPulse 1s infinite;
+    }
+
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .media-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-save-vid {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 11px 8px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .btn-save-vid:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .video-preview-wrap {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .video-preview-wrap.open {
+      display: flex;
+    }
+
+    .video-preview-player {
+      width: 100%;
+      max-height: 260px;
+      border-radius: 9px;
+      background: #020617;
+      display: block;
+    }
+
+    .video-sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+
+    /* Stats Sort Tabs & Spending UI */
+    .stats-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      background: #0b1220;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .stats-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stats-seg-btn.active {
+      background: var(--amber);
+      color: #0f172a;
+    }
+
+    .stats-seg-btn.active.money-tab {
+      background: var(--green);
+      color: #064e3b;
+    }
+
+    .stats-kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .kpi-val.money {
+      color: var(--green);
+    }
+
+    .podium-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stat-bar-fill.money {
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+    }
+
+    .log-amount-line {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 3px;
+    }
+
+    .log-amount-line.unset {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .log-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .chip-btn.money {
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--green);
+    }
+
+    .result-spend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0b1220;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .result-spend-val {
+      color: var(--green);
+    }
+
+    .result-spend-val.unset {
+      color: #cbd5e1;
+    }
+
+    /* Sub-Modal (Amount / Manual Entry) */
+    .sub-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 55;
+    }
+
+    .sub-modal-backdrop.open {
+      display: flex;
+    }
+
+    .sub-modal-card {
+      width: 100%;
+      max-height: 88dvh;
+      background: var(--bg-card);
+      border: 1.5px solid var(--green);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .sub-modal-head {
+      padding: 12px 14px;
+      background: rgba(52, 211, 153, 0.12);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-modal-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .sub-modal-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .sub-modal-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .split-helper {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .split-helper-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .amount-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .amount-winner-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .amount-winner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .amount-won-input {
+      flex: 1;
+      min-width: 0;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: right;
+      padding: 8px 10px;
+      border-radius: 9px;
+      outline: none;
+      user-select: text;
+    }
+
+    .amount-won-input:focus {
+      border-color: var(--green);
+    }
+
+    .quick-won-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .amount-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .select-input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 10px;
+      outline: none;
+    }
+
     .empty-msg {
       text-align: center;
       color: var(--muted);
@@ -1178,6 +1531,14 @@
             </div>
             <button class="switch-btn on" id="noDupBtn">ON</button>
           </div>
+
+          <div class="toggle-row" style="margin-top:8px;">
+            <div class="toggle-info">
+              <div class="toggle-title">🎬 경기 플레이 자동 녹화</div>
+              <div class="toggle-sub" id="autoRecSub">ON: 경기 시작 시 자동 녹화 · 결과 화면에서 영상 저장</div>
+            </div>
+            <button class="switch-btn on" id="autoRecBtn">ON</button>
+          </div>
         </div>
       </div>
 
@@ -1196,6 +1557,7 @@
         <div class="hud-top">
           <div class="hud-title" id="hudModeTitle">🔮 핀볼 마블 룰렛</div>
           <div class="hud-controls">
+            <button class="hud-btn" id="recToggleBtn" title="플레이 영상 녹화">⏺ 녹화</button>
             <button class="hud-btn speed-active" id="speedBtn">1x</button>
             <button class="hud-btn" id="skipBtn">즉시결과</button>
             <button class="hud-btn" id="exitGameBtn">종료</button>
@@ -1222,12 +1584,29 @@
             <div class="section-title">🏆 월간 커피 기부왕</div>
             <select class="month-select" id="monthSelect"></select>
           </div>
+
+          <div class="stats-seg" id="statsSortSeg">
+            <button class="stats-seg-btn active" data-stat-mode="count">☕ 횟수 순위</button>
+            <button class="stats-seg-btn money-tab" data-stat-mode="amount">💸 금액 순위</button>
+          </div>
+
+          <div class="stats-kpi-row">
+            <div class="kpi-box">
+              <div class="kpi-label">이달 진행 횟수</div>
+              <div class="kpi-val" id="monthGamesKpi">0판</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">이달 총 지출 금액</div>
+              <div class="kpi-val money" id="monthSpendKpi">0원</div>
+            </div>
+          </div>
+
           <div class="podium" id="podiumBox"></div>
         </div>
 
         <div class="section-card">
           <div class="section-head">
-            <div class="section-title">📊 전체 당첨 순위표</div>
+            <div class="section-title" id="leaderboardTitle">📊 전체 순위표 (횟수순)</div>
             <span class="pill-badge" id="monthGamesBadge">0판</span>
           </div>
           <div id="leaderboardBox"></div>
@@ -1236,7 +1615,8 @@
         <div class="section-card">
           <div class="section-head">
             <div class="section-title">🧾 최근 내기 기록</div>
-            <div style="display:flex;gap:5px;">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+              <button class="chip-btn money" id="openManualRecBtn">+ 직접 추가</button>
               <button class="chip-btn danger" id="clearMonthBtn">이달 초기화</button>
               <button class="chip-btn danger" id="clearAllStatsBtn">전체 초기화</button>
             </div>
@@ -1270,16 +1650,105 @@
             <span id="saveStatusText">✅ 월간 기부왕 전적에 자동 저장됨</span>
             <button class="chip-btn danger" id="undoSaveBtn">↩️ 이번 기록 취소</button>
           </div>
+          <div class="result-spend-bar" id="resultSpendBar">
+            <span class="result-spend-val unset" id="resultSpendText">💸 지출 금액: 미입력</span>
+            <button class="chip-btn money" id="resultEditSpendBtn">💰 금액 입력</button>
+          </div>
+          <div class="video-preview-wrap" id="videoPreviewWrap">
+            <div class="video-sub-bar">
+              <span id="videoInfoText">🎬 녹화 영상 준비 완료</span>
+              <div style="display:flex;gap:5px;">
+                <button class="chip-btn accent" id="toggleVideoPlayerBtn">▶️ 미리보기</button>
+                <button class="chip-btn accent" id="shareVideoBtn" style="display:none;">📤 공유</button>
+              </div>
+            </div>
+            <video id="resultVideoPlayer" class="video-preview-player" controls playsinline style="display:none;"></video>
+          </div>
           <div>
             <div class="section-title" style="margin-bottom:7px;">📋 전체 최종 순위표</div>
             <div class="full-rank-list" id="fullRankList"></div>
           </div>
         </div>
         <div class="modal-actions">
-          <button class="btn-save-img" id="saveResultImgBtn">📸 결과 화면 이미지로 저장 (PNG)</button>
+          <div class="media-actions">
+            <button class="btn-save-img" id="saveResultImgBtn" style="font-size:13px;padding:11px 8px;">📸 결과 이미지</button>
+            <button class="btn-save-vid" id="saveResultVidBtn" disabled>🎬 영상 준비중...</button>
+          </div>
           <div class="action-row">
             <button class="btn-secondary" id="backLobbyBtn">🏠 로비로</button>
             <button class="btn-primary" id="replayBtn">🔄 같은 설정 재경기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AMOUNT EDITOR MODAL -->
+    <div class="sub-modal-backdrop" id="amountModal">
+      <div class="sub-modal-card">
+        <div class="sub-modal-head">
+          <div class="sub-modal-title">💰 지출 금액 입력</div>
+          <div class="sub-modal-sub" id="amountModalSub">-</div>
+        </div>
+        <div class="sub-modal-body">
+          <div class="split-helper" id="splitHelperBox" style="display:none;">
+            <div class="split-helper-label">⚡ 총 결제 금액으로 1/N 자동 분배</div>
+            <div class="amount-input-row">
+              <input type="text" inputmode="numeric" class="amount-won-input" id="splitTotalInput" placeholder="총액 입력 (예: 24000)">
+              <span style="font-size:12px;font-weight:800;color:var(--muted);">원</span>
+              <button class="chip-btn accent" id="applySplitBtn" style="padding:8px 10px;">1/N 분배</button>
+            </div>
+          </div>
+          <div id="amountWinnersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div class="amount-total-bar">
+            <span>총 지출 합계</span>
+            <span style="color:var(--green);" id="amountModalTotal">0원</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <div class="action-row">
+            <button class="btn-secondary" id="closeAmountModalBtn">취소</button>
+            <button class="btn-primary" id="saveAmountModalBtn" style="background:var(--green);color:#064e3b;">💸 금액 저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANUAL RECORD MODAL -->
+    <div class="sub-modal-backdrop" id="manualRecordModal">
+      <div class="sub-modal-card">
+        <div class="sub-modal-head">
+          <div class="sub-modal-title">🧾 커피 기부 기록 직접 추가</div>
+          <div class="sub-modal-sub" id="manualModalSub">현재 보고 있는 월 통계에 바로 반영됩니다</div>
+        </div>
+        <div class="sub-modal-body">
+          <div>
+            <label class="field-label" for="manualMemberSelect">☕ 기부자 선택</label>
+            <select class="select-input" id="manualMemberSelect"></select>
+            <input type="text" class="text-input" id="manualCustomName" maxlength="10" placeholder="기부자 이름 직접 입력" style="width:100%;margin-top:6px;display:none;">
+          </div>
+          <div>
+            <label class="field-label" for="manualAmountInput">💸 지출 금액 (원)</label>
+            <div class="amount-input-row">
+              <input type="text" inputmode="numeric" class="amount-won-input" id="manualAmountInput" placeholder="0">
+              <span style="font-size:13px;font-weight:800;color:var(--muted);">원</span>
+            </div>
+            <div class="quick-won-row" style="margin-top:6px;">
+              <button class="chip-btn money" data-manual-add="1000">+1천</button>
+              <button class="chip-btn money" data-manual-add="5000">+5천</button>
+              <button class="chip-btn money" data-manual-add="10000">+1만</button>
+              <button class="chip-btn money" data-manual-add="20000">+2만</button>
+              <button class="chip-btn danger" data-manual-add="0">초기화</button>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="manualMemoInput">📝 메모 (선택)</label>
+            <input type="text" class="text-input" id="manualMemoInput" maxlength="20" placeholder="예: 메가커피, 스타벅스, 가위바위보 등" style="width:100%;">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <div class="action-row">
+            <button class="btn-secondary" id="closeManualModalBtn">취소</button>
+            <button class="btn-primary" id="saveManualModalBtn" style="background:var(--green);color:#064e3b;">✅ 기록 추가</button>
           </div>
         </div>
       </div>
@@ -1295,6 +1764,7 @@
       /* ================= CONSTANTS & STATE ================= */
       const STORAGE_MEMBERS = 'coffee_bet_members_v2';
       const STORAGE_HISTORY = 'coffee_bet_history_v2';
+      const STORAGE_AUTOREC = 'coffee_bet_autorec_v1';
       const TOKEN_MARKS = ['', '①', '②', '③'];
       const COLORS = [
         '#fbbf24', '#38bdf8', '#f472b6', '#34d399', '#a78bfa',
@@ -1305,7 +1775,8 @@
         pinball: { name: '핀볼 마블 룰렛', icon: '🔮' },
         race: { name: '돌발 변수 레이스', icon: '🏃' },
         survival: { name: '배틀로얄 서바이벌', icon: '💥' },
-        claw: { name: '인형 뽑기 크레인', icon: '🕹️' }
+        claw: { name: '인형 뽑기 크레인', icon: '🕹️' },
+        manual: { name: '직접 입력', icon: '📝' }
       };
 
       const DEFAULT_MEMBERS = [
@@ -1328,11 +1799,14 @@
         winnerCount: 1,
         rule: 'first', // first | last | custom
         customRanks: [1],
-        noDuplicate: true
+        noDuplicate: true,
+        autoRecord: localStorage.getItem(STORAGE_AUTOREC) !== 'false'
       };
 
       let currentResult = null;
       let currentSavedRecordId = null;
+      let statsSortMode = 'count'; // 'count' | 'amount'
+      let editingAmountRecId = null;
 
       /* ================= HELPERS ================= */
       function loadJSON(key, fallback) {
@@ -1370,7 +1844,23 @@
         return `${y}.${mo}.${da} ${h}:${mi}`;
       }
 
-      function showToast(msg) {
+      function formatWon(num) {
+        const n = Math.max(0, Math.round(Number(num) || 0));
+        return `${n.toLocaleString('ko-KR')}원`;
+      }
+
+      function parseWon(str) {
+        const digits = String(str || '').replace(/[^0-9]/g, '');
+        return digits ? Math.min(99999999, Number(digits)) : 0;
+      }
+
+      function getRecordTotalAmount(rec) {
+        if (!rec) return 0;
+        const sum = (rec.winners || []).reduce((s, w) => s + (Number(w.amount) || 0), 0);
+        return sum > 0 ? sum : (Number(rec.totalAmount) || 0);
+      }
+
+            function showToast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.add('show');
@@ -1552,6 +2042,23 @@
           ? 'ON: 중복 시 인접 순번 미당첨자에게 승계'
           : 'OFF: 지정 순번 그대로 당첨 (중복 당첨 허용)';
 
+        // Auto-record toggle
+        const autoRecBtn = document.getElementById('autoRecBtn');
+        const recSupported = isRecordingSupported();
+        if (!recSupported) {
+          autoRecBtn.textContent = '미지원';
+          autoRecBtn.className = 'switch-btn off';
+          autoRecBtn.disabled = true;
+          document.getElementById('autoRecSub').textContent = '현재 브라우저는 캔버스 영상 녹화를 지원하지 않습니다';
+        } else {
+          autoRecBtn.disabled = false;
+          autoRecBtn.textContent = config.autoRecord ? 'ON' : 'OFF';
+          autoRecBtn.className = `switch-btn ${config.autoRecord ? 'on' : 'off'}`;
+          document.getElementById('autoRecSub').textContent = config.autoRecord
+            ? 'ON: 경기 시작 시 자동 녹화 · 결과 화면에서 영상 저장/공유'
+            : 'OFF: 경기 중 상단 [⏺ 녹화] 버튼으로 수동 녹화 가능';
+        }
+
         // Sticky Summary
         const canStart = selected.length >= 2 && totalTokens >= 2;
         document.getElementById('startGameBtn').disabled = !canStart;
@@ -1662,6 +2169,475 @@
         };
       }
 
+
+      /* ================= GAMEPLAY VIDEO RECORDER ================= */
+      function isRecordingSupported() {
+        return typeof MediaRecorder !== 'undefined' &&
+          typeof HTMLCanvasElement !== 'undefined' &&
+          typeof HTMLCanvasElement.prototype.captureStream === 'function';
+      }
+
+      function pickSupportedVideoMime() {
+        if (typeof MediaRecorder === 'undefined') return '';
+        const candidates = [
+          'video/mp4;codecs=avc1.42E01E',
+          'video/mp4;codecs=avc1',
+          'video/mp4',
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=vp8',
+          'video/webm'
+        ];
+        for (const mime of candidates) {
+          try {
+            if (MediaRecorder.isTypeSupported(mime)) return mime;
+          } catch {}
+        }
+        return '';
+      }
+
+      const recorder = {
+        canvas: null,
+        ctx: null,
+        W: 540,
+        H: 960,
+        mediaRecorder: null,
+        stream: null,
+        chunks: [],
+        active: false,
+        finalizing: false,
+        outroRaf: null,
+        startTime: 0,
+        lastHudSec: -1,
+        mimeType: '',
+        ext: 'mp4',
+        videoBlob: null,
+        videoUrl: null,
+        sessionId: 0
+      };
+
+      function ensureRecCanvas() {
+        if (!recorder.canvas) {
+          recorder.canvas = document.createElement('canvas');
+          recorder.canvas.width = recorder.W;
+          recorder.canvas.height = recorder.H;
+          recorder.ctx = recorder.canvas.getContext('2d');
+        }
+      }
+
+      function clearRecordedVideo() {
+        cancelAnimationFrame(recorder.outroRaf);
+        recorder.outroRaf = null;
+        if (recorder.videoUrl) {
+          URL.revokeObjectURL(recorder.videoUrl);
+          recorder.videoUrl = null;
+        }
+        recorder.videoBlob = null;
+        recorder.finalizing = false;
+        const player = document.getElementById('resultVideoPlayer');
+        if (player) {
+          player.pause();
+          player.removeAttribute('src');
+          player.load();
+          player.style.display = 'none';
+        }
+      }
+
+      function updateRecHudButton() {
+        const btn = document.getElementById('recToggleBtn');
+        if (!btn) return;
+        if (!isRecordingSupported()) {
+          btn.style.display = 'none';
+          return;
+        }
+        btn.style.display = 'inline-flex';
+        if (recorder.active) {
+          const sec = Math.max(0, Math.floor((performance.now() - recorder.startTime) / 1000));
+          const mm = Math.floor(sec / 60);
+          const ss = String(sec % 60).padStart(2, '0');
+          btn.className = 'hud-btn rec-active';
+          btn.innerHTML = `<span class="rec-dot"></span>${mm}:${ss}`;
+        } else {
+          btn.className = 'hud-btn';
+          btn.textContent = '⏺ 녹화';
+        }
+      }
+
+      function startRecording(silent = false) {
+        if (!isRecordingSupported()) {
+          if (!silent) showToast('이 브라우저는 영상 녹화를 지원하지 않습니다.');
+          return false;
+        }
+        if (recorder.active) return true;
+
+        clearRecordedVideo();
+        ensureRecCanvas();
+        recorder.sessionId += 1;
+        const mySession = recorder.sessionId;
+        recorder.chunks = [];
+        recorder.mimeType = pickSupportedVideoMime();
+
+        // Draw initial dark frame before capturing stream
+        drawRecorderCompositeFrame(null, 0);
+
+        try {
+          const stream = recorder.canvas.captureStream(30);
+          const opts = { videoBitsPerSecond: 2600000 };
+          if (recorder.mimeType) opts.mimeType = recorder.mimeType;
+
+          let mr;
+          try {
+            mr = new MediaRecorder(stream, opts);
+          } catch {
+            mr = new MediaRecorder(stream);
+          }
+
+          recorder.stream = stream;
+          recorder.mediaRecorder = mr;
+          recorder.active = true;
+          recorder.finalizing = false;
+          recorder.startTime = performance.now();
+          recorder.lastHudSec = -1;
+
+          mr.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) recorder.chunks.push(e.data);
+          };
+
+          mr.onstop = () => {
+            if (recorder.stream) {
+              recorder.stream.getTracks().forEach(t => t.stop());
+              recorder.stream = null;
+            }
+            recorder.mediaRecorder = null;
+            if (mySession !== recorder.sessionId) return;
+
+            const realMime = (mr.mimeType || recorder.mimeType || 'video/webm').split(';')[0];
+            recorder.ext = realMime.includes('mp4') ? 'mp4' : 'webm';
+            if (recorder.chunks.length > 0) {
+              recorder.videoBlob = new Blob(recorder.chunks, { type: realMime });
+              recorder.videoUrl = URL.createObjectURL(recorder.videoBlob);
+            }
+            recorder.active = false;
+            recorder.finalizing = false;
+            updateRecHudButton();
+            refreshResultVideoUI();
+          };
+
+          mr.start(250);
+          updateRecHudButton();
+          if (!silent) showToast('🔴 플레이 영상 녹화를 시작했습니다.');
+          return true;
+        } catch (err) {
+          recorder.active = false;
+          recorder.finalizing = false;
+          updateRecHudButton();
+          if (!silent) showToast('영상 녹화를 시작할 수 없습니다.');
+          return false;
+        }
+      }
+
+      function stopRecordingImmediately(discard = false) {
+        cancelAnimationFrame(recorder.outroRaf);
+        recorder.outroRaf = null;
+        if (discard) {
+          recorder.sessionId += 1;
+        }
+        const mr = recorder.mediaRecorder;
+        recorder.active = false;
+        if (mr && mr.state !== 'inactive') {
+          if (!discard) recorder.finalizing = true;
+          try { mr.stop(); } catch {}
+        } else {
+          if (recorder.stream) {
+            recorder.stream.getTracks().forEach(t => t.stop());
+            recorder.stream = null;
+          }
+          recorder.finalizing = false;
+        }
+        if (discard) {
+          clearRecordedVideo();
+        }
+        updateRecHudButton();
+      }
+
+      function finalizeRecordingWithOutro(resultObj) {
+        if (!recorder.active || !recorder.mediaRecorder) {
+          refreshResultVideoUI();
+          return;
+        }
+        recorder.finalizing = true;
+        refreshResultVideoUI();
+        const mySession = recorder.sessionId;
+        const outroStart = performance.now();
+        const outroDuration = 1800; // 1.8s winner reveal outro
+
+        function outroStep(now) {
+          if (mySession !== recorder.sessionId || !recorder.active) return;
+          const p = Math.min(1, (now - outroStart) / outroDuration);
+          drawRecorderCompositeFrame(resultObj, p);
+          if (p < 1) {
+            recorder.outroRaf = requestAnimationFrame(outroStep);
+          } else {
+            stopRecordingImmediately(false);
+          }
+        }
+        recorder.outroRaf = requestAnimationFrame(outroStep);
+      }
+
+      function drawRecorderCompositeFrame(outroResult = null, outroProg = 0) {
+        if (!recorder.ctx) return;
+        const ctx = recorder.ctx;
+        const W = recorder.W;
+        const H = recorder.H;
+        const topH = 92;
+        const botH = 96;
+        const midH = H - topH - botH;
+
+        // Background
+        ctx.fillStyle = '#090f1d';
+        ctx.fillRect(0, 0, W, H);
+
+        // Top HUD Header
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, W, topH);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, topH - 1, W, 1);
+
+        const modeMeta = MODE_INFO[engine.mode] || { icon: '☕', name: '커피 내기' };
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '800 20px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${modeMeta.icon} ${modeMeta.name}`, 18, 28);
+
+        // Target ranks pill
+        const tgtStr = `당첨: ${engine.targetRanks.map(r => r + '위').join(', ')}`;
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 14px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(tgtStr, W - 18, 28);
+
+        // Live ticker bar
+        ctx.fillStyle = '#1e293b';
+        roundRect(ctx, 14, 50, W - 28, 32, 8);
+        ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 14px sans-serif';
+        ctx.textAlign = 'left';
+        const ticker = (engine.tickerText || '경기 진행 중...').slice(0, 32);
+        ctx.fillText(ticker, 24, 66);
+
+        // Main Gameplay Canvas (aspect-fit inside middle region)
+        if (engine.canvas && engine.canvas.width > 0 && engine.canvas.height > 0) {
+          const srcW = engine.canvas.width;
+          const srcH = engine.canvas.height;
+          const scale = Math.min(W / srcW, midH / srcH);
+          const drawW = srcW * scale;
+          const drawH = srcH * scale;
+          const dx = (W - drawW) / 2;
+          const dy = topH + (midH - drawH) / 2;
+          ctx.drawImage(engine.canvas, dx, dy, drawW, drawH);
+        }
+
+        // Bottom Rank Strip
+        const botY = topH + midH;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, botY, W, botH);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, botY, W, 1);
+
+        const total = engine.tokens.length;
+        const maxSlots = Math.min(total, 6);
+        let startIdx = 0;
+        if (total > maxSlots) {
+          const decidedIdxList = engine.decided.map((t, i) => t ? i : -1).filter(i => i >= 0);
+          const lastDecided = decidedIdxList.length ? decidedIdxList[decidedIdxList.length - 1] : 0;
+          startIdx = Math.max(0, Math.min(total - maxSlots, lastDecided - Math.floor(maxSlots / 2)));
+        }
+
+        const slotGap = 8;
+        const slotW = (W - 28 - slotGap * (maxSlots - 1)) / Math.max(1, maxSlots);
+        for (let i = 0; i < maxSlots; i++) {
+          const rankIdx = startIdx + i;
+          const rNum = rankIdx + 1;
+          const isTarget = engine.targetRanks.includes(rNum);
+          const tok = engine.decided[rankIdx];
+          const sx = 14 + i * (slotW + slotGap);
+          const sy = botY + 14;
+
+          ctx.fillStyle = isTarget ? 'rgba(245, 158, 11, 0.18)' : '#1e293b';
+          roundRect(ctx, sx, sy, slotW, 66, 10);
+          ctx.fill();
+          ctx.strokeStyle = isTarget ? '#f59e0b' : '#334155';
+          ctx.lineWidth = isTarget ? 2 : 1;
+          ctx.stroke();
+
+          ctx.fillStyle = isTarget ? '#fbbf24' : '#94a3b8';
+          ctx.font = '800 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${isTarget ? '★' : ''}${rNum}위`, sx + slotW / 2, sy + 22);
+
+          ctx.fillStyle = tok ? tok.color : '#64748b';
+          ctx.font = '800 13px sans-serif';
+          ctx.fillText(tok ? tok.label.slice(0, 5) : '-', sx + slotW / 2, sy + 46);
+        }
+
+        // Winner Reveal Outro Overlay
+        if (outroResult) {
+          const alpha = Math.min(1, outroProg * 3.2);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = 'rgba(2, 6, 23, 0.84)';
+          ctx.fillRect(0, 0, W, H);
+
+          const cardW = W - 56;
+          const winners = outroResult.winners || [];
+          const wRows = Math.ceil(winners.length / 2);
+          const cardH = 210 + wRows * 96;
+          const cx = 28;
+          const cy = (H - cardH) / 2;
+
+          ctx.fillStyle = '#1e293b';
+          roundRect(ctx, cx, cy, cardW, cardH, 22);
+          ctx.fill();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '900 28px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('☕ 오늘의 커피 당첨자!', W / 2, cy + 54);
+
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 14px sans-serif';
+          ctx.fillText(
+            `${modeMeta.icon} ${modeMeta.name} · ${formatDateTime(outroResult.timestamp)}`,
+            W / 2, cy + 88
+          );
+
+          const cols = winners.length === 1 ? 1 : 2;
+          const boxW = (cardW - 40 - (cols - 1) * 12) / cols;
+          winners.forEach((w, idx) => {
+            const col = idx % cols;
+            const row = Math.floor(idx / cols);
+            const bx = cx + 20 + col * (boxW + 12);
+            const by = cy + 116 + row * 94;
+
+            ctx.fillStyle = '#0f172a';
+            roundRect(ctx, bx, by, boxW, 82, 14);
+            ctx.fill();
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = '800 13px sans-serif';
+            ctx.fillText(w.ranks.map(r => r + '위').join(' · '), bx + boxW / 2, by + 24);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = '900 26px sans-serif';
+            ctx.fillText(w.name, bx + boxW / 2, by + 56);
+          });
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = '800 18px sans-serif';
+          ctx.fillText('☕ 맛있게 잘 마시겠습니다!', W / 2, cy + cardH - 36);
+          ctx.restore();
+        }
+      }
+
+      function refreshResultVideoUI() {
+        const saveBtn = document.getElementById('saveResultVidBtn');
+        const wrap = document.getElementById('videoPreviewWrap');
+        const infoTxt = document.getElementById('videoInfoText');
+        const shareBtn = document.getElementById('shareVideoBtn');
+        const player = document.getElementById('resultVideoPlayer');
+        const toggleBtn = document.getElementById('toggleVideoPlayerBtn');
+
+        if (!saveBtn || !wrap) return;
+
+        if (!isRecordingSupported()) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = '🎬 녹화 미지원';
+          wrap.classList.remove('open');
+          return;
+        }
+
+        if (recorder.finalizing) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = '🎬 영상 마무리 중...';
+          wrap.classList.add('open');
+          infoTxt.textContent = '🎬 당첨 결과 장면을 영상에 담는 중...';
+          toggleBtn.style.display = 'none';
+          shareBtn.style.display = 'none';
+          player.style.display = 'none';
+          return;
+        }
+
+        if (recorder.videoBlob && recorder.videoUrl) {
+          const mb = (recorder.videoBlob.size / (1024 * 1024)).toFixed(1);
+          const fmt = recorder.ext.toUpperCase();
+          saveBtn.disabled = false;
+          saveBtn.textContent = `🎬 영상 저장 (${fmt} · ${mb}MB)`;
+          wrap.classList.add('open');
+          infoTxt.textContent = `🎬 플레이 영상 준비됨 (${fmt} · ${mb}MB)`;
+          toggleBtn.style.display = 'inline-block';
+          toggleBtn.textContent = player.style.display === 'block' ? '🙈 닫기' : '▶️ 미리보기';
+
+          if (player.src !== recorder.videoUrl) {
+            player.src = recorder.videoUrl;
+          }
+
+          // Check Web Share API file sharing support (great for KakaoTalk on mobile)
+          let canShareFile = false;
+          try {
+            if (navigator.canShare) {
+              const testFile = new File([recorder.videoBlob], `coffee-bet.${recorder.ext}`, { type: recorder.videoBlob.type });
+              canShareFile = navigator.canShare({ files: [testFile] });
+            }
+          } catch {}
+          shareBtn.style.display = canShareFile ? 'inline-block' : 'none';
+        } else {
+          saveBtn.disabled = true;
+          saveBtn.textContent = '🎬 녹화된 영상 없음';
+          wrap.classList.remove('open');
+        }
+      }
+
+      function getVideoFilename() {
+        const ts = currentResult ? currentResult.timestamp : Date.now();
+        const d = new Date(ts);
+        return `coffee-bet-play-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}.${recorder.ext}`;
+      }
+
+      function downloadRecordedVideo() {
+        if (!recorder.videoBlob || !recorder.videoUrl) {
+          showToast('저장할 녹화 영상이 없습니다.');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = recorder.videoUrl;
+        a.download = getVideoFilename();
+        a.click();
+        showToast(`🎬 플레이 영상(${recorder.ext.toUpperCase()})이 저장되었습니다!`);
+      }
+
+      async function shareRecordedVideo() {
+        if (!recorder.videoBlob) return;
+        try {
+          const file = new File([recorder.videoBlob], getVideoFilename(), { type: recorder.videoBlob.type });
+          await navigator.share({
+            title: '☕ 부서 커피 내기 결과 영상',
+            text: '오늘의 커피 당첨 결과입니다!',
+            files: [file]
+          });
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            showToast('공유에 실패했습니다. 영상 저장 버튼을 이용해 주세요.');
+          }
+        }
+      }
+
       /* ================= GAME ENGINE ================= */
       const engine = {
         raf: null,
@@ -1702,6 +2678,13 @@
         initModeState();
         renderRankBoard();
         updateHUD('경기 시작! 행운을 빕니다 ☕');
+
+        stopRecordingImmediately(true);
+        if (config.autoRecord && isRecordingSupported()) {
+          startRecording(true);
+        } else {
+          updateRecHudButton();
+        }
 
         cancelAnimationFrame(engine.raf);
         engine.raf = requestAnimationFrame(gameLoop);
@@ -1796,6 +2779,11 @@
         currentResult = computeFinalResult(orderedTokens, engine.mode, engine.targetRanks);
         saveCurrentResultToHistory();
         openResultModal();
+        if (recorder.active) {
+          finalizeRecordingWithOutro(currentResult);
+        } else {
+          refreshResultVideoUI();
+        }
       }
 
       function skipToInstantResult() {
@@ -2873,6 +3861,15 @@
         else drawClaw(ctx);
         ctx.restore();
 
+        if (recorder.active) {
+          drawRecorderCompositeFrame(null, 0);
+          const sec = Math.floor((performance.now() - recorder.startTime) / 1000);
+          if (sec !== recorder.lastHudSec) {
+            recorder.lastHudSec = sec;
+            updateRecHudButton();
+          }
+        }
+
         engine.raf = requestAnimationFrame(gameLoop);
       }
 
@@ -2890,8 +3887,10 @@
           winners: currentResult.winners.map(w => ({
             name: w.name,
             ranks: w.ranks,
-            winTimes: w.winTimes
-          }))
+            winTimes: w.winTimes,
+            amount: Number(w.amount) || 0
+          })),
+          totalAmount: currentResult.winners.reduce((s, w) => s + (Number(w.amount) || 0), 0)
         };
         history.unshift(record);
         saveHistory();
@@ -2905,12 +3904,24 @@
         document.getElementById('resultMeta').textContent =
           `${MODE_INFO[res.mode].icon} ${MODE_INFO[res.mode].name} · ${formatDateTime(res.timestamp)} · 당첨 순번 ${res.targetRanks.map(r => r + '위').join(', ')}`;
 
+        const savedRec = currentSavedRecordId ? history.find(h => h.id === currentSavedRecordId) : null;
+        if (savedRec) {
+          res.winners.forEach((w, idx) => {
+            if (savedRec.winners && savedRec.winners[idx]) {
+              w.amount = Number(savedRec.winners[idx].amount) || 0;
+            }
+          });
+        }
+
         const wBox = document.getElementById('winnerCards');
         wBox.innerHTML = '';
         res.winners.forEach(w => {
           const card = document.createElement('div');
           card.className = 'winner-box';
-          const note = w.winTimes > 1
+          const amt = Number(w.amount) || 0;
+          const note = amt > 0
+            ? `💸 ${formatWon(amt)}`
+            : w.winTimes > 1
             ? `×${w.winTimes} 중복 당첨`
             : w.inheritedFrom.length > 0
             ? `${w.inheritedFrom.map(x => x + '위').join(',')} 중복→승계`
@@ -2918,7 +3929,7 @@
           card.innerHTML = `
             <div class="winner-rank-tag">${w.ranks.map(r => r + '위').join(' · ')}</div>
             <div class="winner-name-big">${escapeHTML(w.name)}</div>
-            <div class="winner-note">${escapeHTML(note)}</div>
+            <div class="winner-note" style="${amt > 0 ? 'color:var(--green);font-weight:800;' : ''}">${escapeHTML(note)}</div>
           `;
           wBox.appendChild(card);
         });
@@ -2940,14 +3951,30 @@
 
         const undoBtn = document.getElementById('undoSaveBtn');
         const statusTxt = document.getElementById('saveStatusText');
+        const spendBar = document.getElementById('resultSpendBar');
+        const spendTxt = document.getElementById('resultSpendText');
+        const spendBtn = document.getElementById('resultEditSpendBtn');
         if (currentSavedRecordId) {
           statusTxt.textContent = '✅ 월간 기부왕 전적에 자동 저장됨';
           undoBtn.style.display = 'inline-block';
+          spendBar.style.display = 'flex';
+          const totalAmt = res.winners.reduce((s, w) => s + (Number(w.amount) || 0), 0);
+          if (totalAmt > 0) {
+            spendTxt.textContent = `💸 지출 금액: ${formatWon(totalAmt)}`;
+            spendTxt.className = 'result-spend-val';
+            spendBtn.textContent = '💰 금액 수정';
+          } else {
+            spendTxt.textContent = '💸 지출 금액: 미입력';
+            spendTxt.className = 'result-spend-val unset';
+            spendBtn.textContent = '💰 금액 입력';
+          }
         } else {
           statusTxt.textContent = '⚪ 이번 경기 기록이 취소되었습니다';
           undoBtn.style.display = 'none';
+          spendBar.style.display = 'none';
         }
 
+        refreshResultVideoUI();
         document.getElementById('resultModal').classList.add('open');
       }
 
@@ -3034,10 +4061,13 @@
           ctx.font = '900 22px sans-serif';
           ctx.fillText(w.name, cx + cardW / 2, cy + 48);
 
-          const note = w.winTimes > 1
+          const amt = Number(w.amount) || 0;
+          const note = amt > 0
+            ? `💸 ${formatWon(amt)}`
+            : w.winTimes > 1
             ? `×${w.winTimes} 중복 당첨`
             : w.inheritedFrom.length ? '중복→승계 당첨' : '잘 마시겠습니다!';
-          ctx.fillStyle = '#f472b6';
+          ctx.fillStyle = amt > 0 ? '#34d399' : '#f472b6';
           ctx.font = '700 11px sans-serif';
           ctx.fillText(note, cx + cardW / 2, cy + 65);
         });
@@ -3120,58 +4150,102 @@
           return `<option value="${m}" ${m === targetMonth ? 'selected' : ''}>${y}년 ${Number(mo)}월</option>`;
         }).join('');
 
+        // Sync sort segmented control
+        document.querySelectorAll('#statsSortSeg .stats-seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.statMode === statsSortMode);
+        });
+
         const records = history.filter(h => h.month === targetMonth);
-        document.getElementById('monthGamesBadge').textContent = `${records.length}판`;
+        const totalMonthSpend = records.reduce((s, rec) => s + getRecordTotalAmount(rec), 0);
+
+        document.getElementById('monthGamesKpi').textContent = `${records.length}판`;
+        document.getElementById('monthSpendKpi').textContent = formatWon(totalMonthSpend);
+        document.getElementById('monthGamesBadge').textContent = `${records.length}판 · ${formatWon(totalMonthSpend)}`;
+        document.getElementById('leaderboardTitle').textContent =
+          statsSortMode === 'amount' ? '📊 전체 순위표 (지출 금액순)' : '📊 전체 순위표 (당첨 횟수순)';
 
         const statsMap = {};
         records.forEach(rec => {
           (rec.participants || []).forEach(name => {
-            if (!statsMap[name]) statsMap[name] = { name, wins: 0, games: 0 };
+            if (!statsMap[name]) statsMap[name] = { name, wins: 0, games: 0, amount: 0 };
             statsMap[name].games += 1;
           });
           (rec.winners || []).forEach(w => {
-            if (!statsMap[w.name]) statsMap[w.name] = { name: w.name, wins: 0, games: 1 };
+            if (!statsMap[w.name]) statsMap[w.name] = { name: w.name, wins: 0, games: 1, amount: 0 };
             statsMap[w.name].wins += (w.winTimes || 1);
+            statsMap[w.name].amount += (Number(w.amount) || 0);
           });
         });
 
-        const list = Object.values(statsMap).sort((a, b) => b.wins - a.wins || b.games - a.games);
+        const list = Object.values(statsMap).sort((a, b) => {
+          if (statsSortMode === 'amount') {
+            return b.amount - a.amount || b.wins - a.wins || b.games - a.games;
+          }
+          return b.wins - a.wins || b.amount - a.amount || b.games - a.games;
+        });
 
         // Podium
         const podium = document.getElementById('podiumBox');
-        if (list.length === 0 || list[0].wins === 0) {
+        if (list.length === 0 || (statsSortMode === 'count' && list[0].wins === 0)) {
           podium.innerHTML = '<div class="empty-msg" style="grid-column:1/-1;">이달의 커피 기부 기록이 아직 없습니다 ☕</div>';
+        } else if (statsSortMode === 'amount' && list[0].amount === 0) {
+          podium.innerHTML = '<div class="empty-msg" style="grid-column:1/-1;">이달 입력된 지출 금액이 없습니다.<br>아래 기록에서 <strong>💰 금액</strong> 버튼을 눌러 입력해 보세요 💸</div>';
         } else {
+          const validPodium = statsSortMode === 'amount'
+            ? list.filter(x => x.amount > 0)
+            : list.filter(x => x.wins > 0);
           const slots = [
-            { item: list[1], medal: '🥈', cls: '' },
-            { item: list[0], medal: '🥇', cls: 'first' },
-            { item: list[2], medal: '🥉', cls: '' }
+            { item: validPodium[1], medal: '🥈', cls: '' },
+            { item: validPodium[0], medal: '🥇', cls: 'first' },
+            { item: validPodium[2], medal: '🥉', cls: '' }
           ];
-          podium.innerHTML = slots.map(s => `
-            <div class="podium-card ${s.cls}">
-              <div class="podium-medal">${s.medal}</div>
-              <div class="podium-name">${s.item ? escapeHTML(s.item.name) : '-'}</div>
-              <div class="podium-count">${s.item ? `${s.item.wins}회` : '-'}</div>
-            </div>
-          `).join('');
+          podium.innerHTML = slots.map(s => {
+            if (!s.item) {
+              return `
+                <div class="podium-card ${s.cls}">
+                  <div class="podium-medal">${s.medal}</div>
+                  <div class="podium-name">-</div>
+                  <div class="podium-count">-</div>
+                </div>
+              `;
+            }
+            const mainStat = statsSortMode === 'amount' ? formatWon(s.item.amount) : `${s.item.wins}회`;
+            const subStat = statsSortMode === 'amount' ? `${s.item.wins}회 당첨` : formatWon(s.item.amount);
+            const countColor = statsSortMode === 'amount' ? 'color:var(--green);' : '';
+            return `
+              <div class="podium-card ${s.cls}">
+                <div class="podium-medal">${s.medal}</div>
+                <div class="podium-name">${escapeHTML(s.item.name)}</div>
+                <div class="podium-count" style="${countColor}">${mainStat}</div>
+                <div class="podium-sub">${subStat}</div>
+              </div>
+            `;
+          }).join('');
         }
 
         // Leaderboard
         const lb = document.getElementById('leaderboardBox');
         if (list.length === 0) {
-          lb.innerHTML = '<div class="empty-msg">내기 게임을 진행하면 자동으로 집계됩니다.</div>';
+          lb.innerHTML = '<div class="empty-msg">내기 게임을 진행하거나 직접 기록을 추가하면 자동으로 집계됩니다.</div>';
         } else {
-          const maxW = Math.max(1, list[0].wins);
+          const maxVal = statsSortMode === 'amount'
+            ? Math.max(1, list[0].amount)
+            : Math.max(1, list[0].wins);
+
           lb.innerHTML = list.map((item, idx) => {
             const rate = item.games ? Math.round((item.wins / item.games) * 100) : 0;
-            const pct = Math.round((item.wins / maxW) * 100);
+            const curVal = statsSortMode === 'amount' ? item.amount : item.wins;
+            const pct = curVal > 0 ? Math.max(4, Math.round((curVal / maxVal) * 100)) : 0;
+            const rightHtml = statsSortMode === 'amount'
+              ? `<strong style="color:var(--green)">${formatWon(item.amount)}</strong> <span style="color:#94a3b8;font-size:11px;">· ${item.wins}회 (${item.games}판)</span>`
+              : `<strong style="color:#fbbf24">${item.wins}회</strong> <span style="color:var(--green);font-size:11px;">· ${formatWon(item.amount)}</span> <span style="color:#94a3b8;font-size:10.5px;">(${item.games}판 · ${rate}%)</span>`;
             return `
               <div class="stat-row">
                 <div class="stat-row-top">
                   <span>${idx + 1}. ${escapeHTML(item.name)}</span>
-                  <span><strong style="color:#fbbf24">${item.wins}회</strong> <span style="color:#94a3b8;font-size:11px;">(${item.games}판 · ${rate}%)</span></span>
+                  <span>${rightHtml}</span>
                 </div>
-                <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill ${statsSortMode === 'amount' ? 'money' : ''}" style="width:${pct}%"></div></div>
               </div>
             `;
           }).join('');
@@ -3186,16 +4260,39 @@
           records.forEach(rec => {
             const div = document.createElement('div');
             div.className = 'log-item';
-            const modeLabel = MODE_INFO[rec.mode] ? `${MODE_INFO[rec.mode].icon} ${MODE_INFO[rec.mode].name}` : rec.mode;
-            const winStr = (rec.winners || []).map(w => `${w.name}${w.winTimes > 1 ? `×${w.winTimes}` : ''}`).join(', ');
+            const baseMode = MODE_INFO[rec.mode] ? `${MODE_INFO[rec.mode].icon} ${MODE_INFO[rec.mode].name}` : rec.mode;
+            const modeLabel = rec.memo ? `${baseMode} (${rec.memo})` : baseMode;
+            const winners = rec.winners || [];
+            const winStr = winners.map(w => `${w.name}${w.winTimes > 1 ? `×${w.winTimes}` : ''}`).join(', ');
+            const recTotal = getRecordTotalAmount(rec);
+
+            let amountDetail = '';
+            if (recTotal > 0) {
+              if (winners.length > 1) {
+                const parts = winners.map(w => `${w.name} ${formatWon(w.amount || 0)}`).join(' · ');
+                amountDetail = `💸 ${formatWon(recTotal)} (${parts})`;
+              } else {
+                amountDetail = `💸 ${formatWon(recTotal)}`;
+              }
+            } else {
+              amountDetail = '💸 금액 미입력';
+            }
+
             div.innerHTML = `
-              <div>
-                <div class="log-meta">${formatDateTime(rec.timestamp)} · ${modeLabel}</div>
+              <div style="min-width:0;flex:1;">
+                <div class="log-meta">${formatDateTime(rec.timestamp)} · ${escapeHTML(modeLabel)}</div>
                 <div class="log-winners">☕ ${escapeHTML(winStr)}</div>
+                <div class="log-amount-line ${recTotal > 0 ? '' : 'unset'}">${escapeHTML(amountDetail)}</div>
               </div>
-              <button class="chip-btn danger" data-del-rec="${rec.id}">삭제</button>
+              <div class="log-actions">
+                <button class="chip-btn money" data-amt-rec="${rec.id}">${recTotal > 0 ? '💰 수정' : '💰 금액'}</button>
+                <button class="chip-btn danger" data-del-rec="${rec.id}">삭제</button>
+              </div>
             `;
-            div.querySelector('button').addEventListener('click', () => {
+            div.querySelector('[data-amt-rec]').addEventListener('click', () => {
+              openAmountModal(rec.id);
+            });
+            div.querySelector('[data-del-rec]').addEventListener('click', () => {
               history = history.filter(h => h.id !== rec.id);
               saveHistory();
               renderStats(targetMonth);
@@ -3205,6 +4302,189 @@
             hb.appendChild(div);
           });
         }
+      }
+
+      /* ================= AMOUNT & MANUAL RECORD MODALS ================= */
+      function openAmountModal(recId) {
+        const rec = history.find(h => h.id === recId);
+        if (!rec) return;
+        editingAmountRecId = recId;
+
+        const modeInfo = MODE_INFO[rec.mode] || { icon: '☕', name: rec.mode };
+        document.getElementById('amountModalSub').textContent =
+          `${formatDateTime(rec.timestamp)} · ${modeInfo.icon} ${modeInfo.name}`;
+
+        const winners = rec.winners || [];
+        const splitBox = document.getElementById('splitHelperBox');
+        const splitInput = document.getElementById('splitTotalInput');
+        if (winners.length > 1) {
+          splitBox.style.display = 'flex';
+          const curSum = getRecordTotalAmount(rec);
+          splitInput.value = curSum > 0 ? curSum.toLocaleString('ko-KR') : '';
+        } else {
+          splitBox.style.display = 'none';
+          splitInput.value = '';
+        }
+
+        const listEl = document.getElementById('amountWinnersList');
+        listEl.innerHTML = '';
+
+        winners.forEach((w, idx) => {
+          const val = Number(w.amount) || 0;
+          const card = document.createElement('div');
+          card.className = 'amount-winner-card';
+          card.innerHTML = `
+            <div class="amount-winner-top">
+              <span>☕ ${escapeHTML(w.name)}${w.winTimes > 1 ? ` (×${w.winTimes})` : ''}</span>
+              <span style="font-size:11px;color:var(--cyan);">${(w.ranks || []).length ? w.ranks.map(r => r + '위').join('·') : '당첨'}</span>
+            </div>
+            <div class="amount-input-row">
+              <input type="text" inputmode="numeric" class="amount-won-input" data-winner-idx="${idx}" value="${val > 0 ? val.toLocaleString('ko-KR') : ''}" placeholder="0">
+              <span style="font-size:13px;font-weight:800;color:var(--muted);">원</span>
+            </div>
+            <div class="quick-won-row">
+              <button type="button" class="chip-btn money" data-qadd="1000">+1천</button>
+              <button type="button" class="chip-btn money" data-qadd="5000">+5천</button>
+              <button type="button" class="chip-btn money" data-qadd="10000">+1만</button>
+              <button type="button" class="chip-btn money" data-qadd="20000">+2만</button>
+              <button type="button" class="chip-btn danger" data-qadd="0">0원</button>
+            </div>
+          `;
+
+          const inp = card.querySelector('.amount-won-input');
+          inp.addEventListener('input', () => {
+            const num = parseWon(inp.value);
+            inp.value = num > 0 ? num.toLocaleString('ko-KR') : '';
+            updateAmountModalTotal();
+          });
+
+          card.querySelectorAll('[data-qadd]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const delta = Number(btn.dataset.qadd);
+              const nextVal = delta === 0 ? 0 : parseWon(inp.value) + delta;
+              inp.value = nextVal > 0 ? nextVal.toLocaleString('ko-KR') : '';
+              updateAmountModalTotal();
+            });
+          });
+
+          listEl.appendChild(card);
+        });
+
+        updateAmountModalTotal();
+        document.getElementById('amountModal').classList.add('open');
+      }
+
+      function updateAmountModalTotal() {
+        let sum = 0;
+        document.querySelectorAll('#amountWinnersList .amount-won-input').forEach(inp => {
+          sum += parseWon(inp.value);
+        });
+        document.getElementById('amountModalTotal').textContent = formatWon(sum);
+      }
+
+      function closeAmountModal() {
+        editingAmountRecId = null;
+        document.getElementById('amountModal').classList.remove('open');
+      }
+
+      function saveAmountModal() {
+        if (!editingAmountRecId) return;
+        const rec = history.find(h => h.id === editingAmountRecId);
+        if (!rec) {
+          closeAmountModal();
+          return;
+        }
+
+        let total = 0;
+        document.querySelectorAll('#amountWinnersList .amount-won-input').forEach(inp => {
+          const idx = Number(inp.dataset.winnerIdx);
+          const val = parseWon(inp.value);
+          if (rec.winners && rec.winners[idx]) {
+            rec.winners[idx].amount = val;
+            total += val;
+          }
+        });
+        rec.totalAmount = total;
+        saveHistory();
+
+        const updatedRecId = editingAmountRecId;
+        closeAmountModal();
+
+        // Sync Result Modal if currently open for this record
+        if (currentSavedRecordId === updatedRecId && currentResult && document.getElementById('resultModal').classList.contains('open')) {
+          openResultModal();
+        }
+        // Sync Stats View if active
+        if (document.getElementById('statsView').classList.contains('active')) {
+          renderStats(document.getElementById('monthSelect').value);
+        }
+        showToast(total > 0 ? `💸 지출 금액(${formatWon(total)})이 저장되었습니다!` : '💸 지출 금액이 초기화되었습니다.');
+      }
+
+      function openManualRecordModal() {
+        const targetMonth = document.getElementById('monthSelect').value || getMonthKey();
+        const [y, mo] = targetMonth.split('-');
+        document.getElementById('manualModalSub').textContent = `${y}년 ${Number(mo)}월 기부왕 통계에 바로 추가됩니다`;
+
+        const sel = document.getElementById('manualMemberSelect');
+        const options = members.map(m => `<option value="${escapeHTML(m.name)}">${escapeHTML(m.name)}</option>`);
+        options.push('<option value="__custom__">✏️ 이름 직접 입력...</option>');
+        sel.innerHTML = options.join('');
+
+        const customInp = document.getElementById('manualCustomName');
+        customInp.value = '';
+        customInp.style.display = members.length === 0 ? 'block' : 'none';
+        if (members.length === 0) sel.value = '__custom__';
+
+        document.getElementById('manualAmountInput').value = '';
+        document.getElementById('manualMemoInput').value = '';
+        document.getElementById('manualRecordModal').classList.add('open');
+      }
+
+      function closeManualRecordModal() {
+        document.getElementById('manualRecordModal').classList.remove('open');
+      }
+
+      function saveManualRecord() {
+        const selVal = document.getElementById('manualMemberSelect').value;
+        const name = selVal === '__custom__'
+          ? document.getElementById('manualCustomName').value.trim()
+          : selVal;
+
+        if (!name) {
+          showToast('기부자 이름을 입력해 주세요.');
+          return;
+        }
+
+        const amount = parseWon(document.getElementById('manualAmountInput').value);
+        const memo = document.getElementById('manualMemoInput').value.trim();
+        const targetMonth = document.getElementById('monthSelect').value || getMonthKey();
+
+        // Use current time if targetMonth is current month, otherwise 1st day of targetMonth
+        let ts = Date.now();
+        if (targetMonth !== getMonthKey()) {
+          const [y, mo] = targetMonth.split('-').map(Number);
+          ts = new Date(y, mo - 1, 15, 12, 0, 0).getTime();
+        }
+
+        const record = {
+          id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          timestamp: ts,
+          month: targetMonth,
+          mode: 'manual',
+          memo,
+          targetRanks: [1],
+          participants: [name],
+          winners: [{ name, ranks: [1], winTimes: 1, amount }],
+          totalAmount: amount
+        };
+
+        history.unshift(record);
+        saveHistory();
+        closeManualRecordModal();
+        renderStats(targetMonth);
+        renderLobby();
+        showToast(`✅ ${name} (${formatWon(amount)}) 기록을 추가했습니다!`);
       }
 
       /* ================= VIEW SWITCHING & EVENTS ================= */
@@ -3325,8 +4605,25 @@
         renderLobby();
       });
 
+      // Auto-record toggle
+      document.getElementById('autoRecBtn').addEventListener('click', () => {
+        if (!isRecordingSupported()) return;
+        config.autoRecord = !config.autoRecord;
+        localStorage.setItem(STORAGE_AUTOREC, String(config.autoRecord));
+        renderLobby();
+      });
+
       // Start / Game controls
       document.getElementById('startGameBtn').addEventListener('click', startGame);
+      document.getElementById('recToggleBtn').addEventListener('click', () => {
+        if (!engine.running) return;
+        if (recorder.active) {
+          stopRecordingImmediately(false);
+          showToast('⏹ 녹화를 중지했습니다. 결과 화면에서 저장할 수 있어요.');
+        } else {
+          startRecording(false);
+        }
+      });
       document.getElementById('speedBtn').addEventListener('click', () => {
         engine.speed = engine.speed === 1 ? 2 : engine.speed === 2 ? 3 : 1;
         updateSpeedBtn();
@@ -3334,11 +4631,26 @@
       document.getElementById('skipBtn').addEventListener('click', skipToInstantResult);
       document.getElementById('exitGameBtn').addEventListener('click', () => {
         stopGame();
+        stopRecordingImmediately(true);
         switchView('lobby');
       });
 
       // Result modal buttons
       document.getElementById('saveResultImgBtn').addEventListener('click', exportResultPNG);
+      document.getElementById('saveResultVidBtn').addEventListener('click', downloadRecordedVideo);
+      document.getElementById('shareVideoBtn').addEventListener('click', shareRecordedVideo);
+      document.getElementById('toggleVideoPlayerBtn').addEventListener('click', () => {
+        const player = document.getElementById('resultVideoPlayer');
+        const btn = document.getElementById('toggleVideoPlayerBtn');
+        const show = player.style.display === 'none';
+        player.style.display = show ? 'block' : 'none';
+        btn.textContent = show ? '🙈 닫기' : '▶️ 미리보기';
+        if (show) {
+          player.play().catch(() => {});
+        } else {
+          player.pause();
+        }
+      });
       document.getElementById('undoSaveBtn').addEventListener('click', () => {
         if (!currentSavedRecordId) return;
         history = history.filter(h => h.id !== currentSavedRecordId);
@@ -3348,15 +4660,65 @@
         showToast('이번 경기 전적 저장을 취소했습니다.');
       });
       document.getElementById('backLobbyBtn').addEventListener('click', () => {
+        stopRecordingImmediately(true);
         document.getElementById('resultModal').classList.remove('open');
         switchView('lobby');
       });
       document.getElementById('replayBtn').addEventListener('click', () => {
+        stopRecordingImmediately(true);
         document.getElementById('resultModal').classList.remove('open');
         startGame();
       });
 
+      // Result spend button & Amount / Manual modals
+      document.getElementById('resultEditSpendBtn').addEventListener('click', () => {
+        if (currentSavedRecordId) openAmountModal(currentSavedRecordId);
+      });
+      document.getElementById('closeAmountModalBtn').addEventListener('click', closeAmountModal);
+      document.getElementById('saveAmountModalBtn').addEventListener('click', saveAmountModal);
+      document.getElementById('splitTotalInput').addEventListener('input', (e) => {
+        const num = parseWon(e.target.value);
+        e.target.value = num > 0 ? num.toLocaleString('ko-KR') : '';
+      });
+      document.getElementById('applySplitBtn').addEventListener('click', () => {
+        const total = parseWon(document.getElementById('splitTotalInput').value);
+        const inputs = Array.from(document.querySelectorAll('#amountWinnersList .amount-won-input'));
+        if (inputs.length === 0) return;
+        const base = Math.floor(total / inputs.length);
+        const rem = total - base * inputs.length;
+        inputs.forEach((inp, idx) => {
+          const share = base + (idx < rem ? 1 : 0);
+          inp.value = share > 0 ? share.toLocaleString('ko-KR') : '';
+        });
+        updateAmountModalTotal();
+      });
+
+      document.getElementById('openManualRecBtn').addEventListener('click', openManualRecordModal);
+      document.getElementById('closeManualModalBtn').addEventListener('click', closeManualRecordModal);
+      document.getElementById('saveManualModalBtn').addEventListener('click', saveManualRecord);
+      document.getElementById('manualMemberSelect').addEventListener('change', (e) => {
+        document.getElementById('manualCustomName').style.display = e.target.value === '__custom__' ? 'block' : 'none';
+      });
+      document.getElementById('manualAmountInput').addEventListener('input', (e) => {
+        const num = parseWon(e.target.value);
+        e.target.value = num > 0 ? num.toLocaleString('ko-KR') : '';
+      });
+      document.querySelectorAll('[data-manual-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('manualAmountInput');
+          const delta = Number(btn.dataset.manualAdd);
+          const nextVal = delta === 0 ? 0 : parseWon(inp.value) + delta;
+          inp.value = nextVal > 0 ? nextVal.toLocaleString('ko-KR') : '';
+        });
+      });
+
       // Stats controls
+      document.querySelectorAll('#statsSortSeg .stats-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          statsSortMode = btn.dataset.statMode;
+          renderStats(document.getElementById('monthSelect').value);
+        });
+      });
       document.getElementById('monthSelect').addEventListener('change', e => renderStats(e.target.value));
       document.getElementById('clearMonthBtn').addEventListener('click', () => {
         const m = document.getElementById('monthSelect').value;
