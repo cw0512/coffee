@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coffee-bet-v6';
+const CACHE_NAME = 'coffee-bet-v8';
 const ASSETS = [
   './',
   './index.html',
